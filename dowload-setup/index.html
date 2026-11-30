@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="vi-VN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Đang tải bộ cài CNTaxTools…</title>
+<style>
+  :root{ --brand:#087f70; --mint:#2bd4ae; --ink:#0e1f33; --muted:#55697f; --bg:#f5f8fb; --line:#e2e9f1; }
+  @media (prefers-color-scheme: dark){ :root{ --ink:#e9f1f8; --muted:#92a6ba; --bg:#070e18; --line:#1e3149; } }
+  *,*::before,*::after{ box-sizing:border-box; }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0; min-height:100dvh; display:grid; place-items:center; padding:26px;
+    font-family:"Segoe UI Variable Display","Segoe UI",Inter,system-ui,-apple-system,Arial,sans-serif;
+    color:var(--muted); background:var(--bg); text-align:center;
+    background-image:radial-gradient(46% 40% at 16% 6%,rgba(43,212,174,.20),transparent 62%),radial-gradient(44% 40% at 84% 94%,rgba(8,127,112,.20),transparent 64%);
+  }
+  .card{
+    width:min(100%,520px); padding:34px 28px 28px; border:1px solid var(--line); border-radius:22px;
+    background:rgba(255,255,255,.82); box-shadow:0 24px 60px -30px rgba(8,127,112,.45);
+  }
+  @media (prefers-color-scheme: dark){ .card{ background:rgba(14,31,51,.72); } }
+  .ico{
+    width:56px; height:56px; margin:0 auto 16px; display:grid; place-items:center; border-radius:50%;
+    background:linear-gradient(135deg,var(--brand),var(--mint)); color:#fff; font-size:26px; font-weight:800;
+  }
+  h1{ margin:0 0 10px; font-size:clamp(1.3rem,4.5vw,1.7rem); letter-spacing:-.025em; color:var(--ink); }
+  p{ margin:0 0 18px; line-height:1.65; }
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; min-height:50px;
+    padding:12px 24px; border-radius:999px; background:var(--brand); color:#fff;
+    font:inherit; font-size:.95rem; font-weight:700; text-decoration:none;
+    box-shadow:0 14px 32px -12px rgba(8,127,112,.5);
+  }
+  .btn:hover{ background:#0a8f7e; }
+  .note{ margin-top:18px; font-size:.88rem; }
+  .small{ margin-top:8px; font-size:.82rem; }
+  .small a{ color:var(--brand); font-weight:650; }
+  @media (prefers-reduced-motion: reduce){ *{ transition:none !important; animation:none !important; } }
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="ico" aria-hidden="true">↓</div>
+  <h1>Đang tải bộ cài CNTaxTools</h1>
+  <p id="status">Đang kiểm tra phiên bản mới nhất…</p>
+  <a id="manual" class="btn" href="https://github.com/Datkep92/HoaDonNhe/releases/download/v1.9.17/CNTaxTools-Setup-v1.9.17.exe">Tải CNTaxTools-Setup-v1.9.17.exe</a>
+  <p class="note">Nếu trình duyệt hỏi “Giữ tệp” (Keep), hãy chọn Giữ. Chỉ tải từ địa chỉ cntaxtools.com.</p>
+  <p class="small"><a href="/">Về trang chủ</a> · <a href="https://github.com/Datkep92/HoaDonNhe/releases/latest">Xem ghi chú phiên bản</a></p>
+</main>
+<noscript><p><a href="https://github.com/Datkep92/HoaDonNhe/releases/download/v1.9.17/CNTaxTools-Setup-v1.9.17.exe">Tải bộ cài CNTaxTools v1.9.17</a></p></noscript>
+<script>
+(function () {
+  'use strict';
+  var API = 'https://api.github.com/repos/Datkep92/HoaDonNhe/releases/latest';
+  var PINNED = {
+    name: 'CNTaxTools-Setup-v1.9.17.exe',
+    url: 'https://github.com/Datkep92/HoaDonNhe/releases/download/v1.9.17/CNTaxTools-Setup-v1.9.17.exe'
+  };
+  var PATTERNS = [
+    /^CNTaxTools-Setup-v\d+\.\d+\.\d+\.exe$/,
+    /^CN-Tax-Tools-Setup-v\d+\.\d+\.\d+\.exe$/
+  ];
+  var statusEl = document.getElementById('status');
+  var manual = document.getElementById('manual');
+  var started = false;
+
+  function go(url, name) {
+    if (started) return;
+    started = true;
+    manual.href = url;
+    manual.textContent = 'Tải ' + name + ' (bấm nếu chưa tự động)';
+    statusEl.textContent = 'Đã bắt đầu tải ' + name + '.';
+    var a = document.createElement('a');
+    a.href = url;
+    a.setAttribute('download', name);
+    a.rel = 'noopener noreferrer';
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    a.parentNode.removeChild(a);
+  }
+
+  function pick(data) {
+    var assets = data && data.assets;
+    if (!assets || !assets.length) return null;
+    for (var i = 0; i < assets.length; i++) {
+      for (var j = 0; j < PATTERNS.length; j++) {
+        if (PATTERNS[j].test(assets[i].name) && assets[i].browser_download_url) {
+          return { name: assets[i].name, url: assets[i].browser_download_url };
+        }
+      }
+    }
+    return null;
+  }
+
+  var timer = setTimeout(function () { go(PINNED.url, PINNED.name); }, 2500);
+  fetch(API, {
+    headers: { 'Accept': 'application/vnd.github+json' },
+    cache: 'no-store'
+  }).then(function (res) {
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return res.json();
+  }).then(function (data) {
+    var hit = pick(data);
+    clearTimeout(timer);
+    if (!hit) throw new Error('No setup asset');
+    go(hit.url, hit.name);
+  }).catch(function () {
+    clearTimeout(timer);
+    go(PINNED.url, PINNED.name);
+  });
+})();
+</script>
+</body>
+</html>

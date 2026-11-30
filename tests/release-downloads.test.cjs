@@ -8,6 +8,11 @@ const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const script = fs.readFileSync(path.join(root, 'assets/js/main.js'), 'utf8');
 const version = /var VERSION = 'v([^']+)'/.exec(script)[1];
 
+function readOptionalPage(relativePath) {
+  const filePath = path.join(root, relativePath);
+  return fs.existsSync(filePath) ? fs.readFileSync(filePath, 'utf8') : null;
+}
+
 test('current HTML and JavaScript downloads agree, including no-script fallbacks', () => {
   assert.equal(version, '1.9.17', 'homepage fallback stays on v1.9.17');
   const current = html.replace(/<article class="release-entry">[\s\S]*?<\/article>/g, '');
@@ -35,4 +40,34 @@ test('latest release source loads before the homepage script', () => {
   assert.ok(html.includes('assets/js/latest-download.js?v=20261130-v1917g'));
   assert.ok(html.includes('assets/js/main.js?v=20261130-v1917g'));
   assert.ok(html.includes('assets/js/admin.js?v=20261130-v1917g'));
+});
+
+test('canonical download pages use the shared loader without a fallback timer', () => {
+  for (const page of ['download/index.html', 'download-setup/index.html']) {
+    const body = readOptionalPage(page);
+    assert.ok(body !== null, `${page} exists`);
+    assert.match(body, /<meta\b[^>]*\brobots\b[^>]*\bnoindex\b/i, `${page} is noindex`);
+    assert.ok(body.includes('../assets/js/latest-download.js'), `${page} loads the shared script`);
+    assert.ok(body.includes('CNTaxLatestDownload.ready'), `${page} uses the shared ready API`);
+    assert.doesNotMatch(body, /\b2500\b/, `${page} has no 2500ms fallback timer`);
+  }
+});
+
+test('legacy download paths redirect to the canonical pages', () => {
+  for (const [page, target] of [
+    ['dowload/index.html', '../download/'],
+    ['dowload-setup/index.html', '../download-setup/']
+  ]) {
+    const body = readOptionalPage(page);
+    assert.ok(body !== null, `${page} exists`);
+    assert.ok(body.includes(target), `${page} points to ${target}`);
+    assert.match(body, /http-equiv=["']refresh["']|location\.(?:href|replace|assign)|location\s*=/i, `${page} redirects`);
+  }
+});
+
+test('404 page points to the canonical download, not the old pinned release', () => {
+  const body = fs.readFileSync(path.join(root, '404.html'), 'utf8');
+  const hrefs = [...body.matchAll(/href=["']([^"']+)["']/gi)].map(([, value]) => value);
+  assert.ok(!hrefs.some(href => href.includes('v1.9.0')), 'no link still names v1.9.0');
+  assert.ok(hrefs.includes('/download/'), '404 page links to /download/');
 });

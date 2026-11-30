@@ -180,12 +180,29 @@
   }
 
   /* ----------------------------------------------------------------------
-     4. NÚT TẢI — ghim bản 1.9.16 theo quyết định vận hành.
-     Không tự dò latest hoặc dùng cache của phiên bản khác. */
+     4. NÚT TẢI — lấy bản mới nhất do latest-download.js cung cấp.
+     Chưa có kết quả API thì dùng bản dự phòng ngay trong trang, không làm
+     mất lượt tải; khi API về, mọi link/copy sẽ theo phiên bản mới. */
   var dl = { url: null, resolve: null, wait: 3000 };
-  var VERSION = 'v1.9.16';
-  var SETUP_URL = 'https://github.com/Datkep92/HoaDonNhe/releases/download/v1.9.16/CN-Tax-Tools-Setup-v1.9.16.exe';
-  var PORTABLE_URL = 'https://github.com/Datkep92/HoaDonNhe/releases/download/v1.9.16/CN-Tax-Tools-v1.9.16.exe';
+  var VERSION = 'v1.9.17';
+  var state = window.CNTaxLatestDownload || null;
+
+  function portableUrl() {
+    return (state && state.portableUrl) ||
+      'https://github.com/Datkep92/HoaDonNhe/releases/download/v1.9.17/CN-Tax-Tools-v1.9.17.exe';
+  }
+  function setupUrl() {
+    return (state && state.setupUrl) ||
+      'https://github.com/Datkep92/HoaDonNhe/releases/download/v1.9.17/CN-Tax-Tools-Setup-v1.9.17.exe';
+  }
+  function portableName() {
+    return (state && state.portableName) || 'CN-Tax-Tools-v1.9.17.exe';
+  }
+  function resolveLatest() {
+    if (!state || !state.ready) return Promise.resolve(portableUrl());
+    return state.ready.then(function () { return portableUrl(); },
+                            function () { return portableUrl(); });
+  }
 
   /* Đi tới link tải, chờ tối đa `dl.wait` ms cho lời gọi API về rồi mới chuyển
      trang. Quá hạn thì thả theo `fallback` (href dự phòng trong HTML) — không
@@ -206,18 +223,23 @@
   }
 
   (function downloadLinks() {
-    // Pin the offered release, including modal/copy links; ignore old latest caches.
-    var url = PORTABLE_URL;
+    // latest-download.js đã gắn bản dự phòng; chỉ cập nhật lại từ dữ liệu hiện
+    // tại để không ghi đè bản mới nếu API đã trả lời trước khi script này chạy.
+    var url = portableUrl();
     dl.url = url;
-    dl.resolve = function () { return Promise.resolve(url); };
-    $$('[data-dl]').forEach(function (button) { button.setAttribute('href', url); });
-    $$('[data-dl-ver]').forEach(function (label) { label.textContent = 'v1.9.16'; });
-    $$('[data-install-filename]').forEach(function (label) { label.textContent = 'CN-Tax-Tools-v1.9.16.exe'; });
+    dl.resolve = resolveLatest;
+    $$('[data-dl]').forEach(function (button) {
+      if (!button.hasAttribute('data-dl-kind')) button.setAttribute('href', url);
+    });
+    $$('[data-dl-ver]').forEach(function (label) {
+      label.textContent = (state && state.version) || VERSION;
+    });
+    $$('[data-install-filename]').forEach(function (label) { label.textContent = portableName(); });
 
     var setupLink = document.getElementById('ver-setup');
     var portableLink = document.getElementById('ver-portable');
-    if (setupLink) setupLink.setAttribute('href', SETUP_URL);
-    if (portableLink) portableLink.setAttribute('href', PORTABLE_URL);
+    if (setupLink) setupLink.setAttribute('href', setupUrl());
+    if (portableLink) portableLink.setAttribute('href', url);
 
     var input = document.getElementById('install-download-link');
     if (input) input.value = url;
@@ -241,7 +263,6 @@
     var box = $('#dlm');
     if (!box) return;
 
-    var RELEASE = PORTABLE_URL;
     var GATEWAY = 'https://hoadon-support-gateway.linhnhaxac10.workers.dev/v1/landing/download';
 
     // `box` là lớp phủ, `dlg` là hộp thoại có tabindex="-1" — chỉ hộp thoại mới
@@ -252,7 +273,7 @@
     var useEl = $('#dlm-ic').querySelector('use');
     var goBtn = $('#dlm-go'), goTxt = $('#dlm-go-t');
     var zaloBtn = $('#dlm-zalo'), zaloTxt = $('#dlm-zalo-t');
-    var lastFocus = null, target = RELEASE, isOpen = false;
+    var lastFocus = null, target = null, isOpen = false;
 
     /* Câu chữ theo từng trường hợp. `zaloFirst: true` nghĩa là trên máy này nút
        Zalo mới là hành động chính (điện thoại), nút tải lùi xuống nút phụ. */
@@ -330,7 +351,7 @@
 
     function open(kind, href) {
       var cfg = COPY[kind] || COPY.other;
-      target = href || RELEASE;
+      target = href || portableUrl();
 
       panes.forEach(function (pane) {
         pane.hidden = pane.getAttribute('data-dlm-pane') !== kind;
@@ -393,7 +414,7 @@
       if (!el) return;
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
       event.preventDefault();
-      open(detect(), el.getAttribute('href') || RELEASE);
+      open(detect(), el.getAttribute('href') || portableUrl());
     });
 
     box.addEventListener('click', function (event) {
@@ -508,7 +529,6 @@
 
     (function copyButtons() {
       var status = box.querySelector('[data-ver-copy-status]');
-      var urlByKind = { setup: SETUP_URL, portable: PORTABLE_URL };
       function setStatus(text) {
         if (status) status.textContent = text || '';
       }
@@ -536,7 +556,10 @@
         button.addEventListener('click', function (event) {
           event.preventDefault();
           var kind = button.getAttribute('data-ver-copy');
-          copy(urlByKind[kind] || PORTABLE_URL);
+          var link = document.getElementById('ver-' + kind);
+          var url = (link && link.getAttribute('href')) ||
+            (kind === 'setup' ? setupUrl() : portableUrl());
+          copy(url);
           window.setTimeout(function () { setStatus(''); }, 3000);
         });
       });
@@ -605,12 +628,8 @@
     button.addEventListener('click', async function () {
       button.disabled = true;
       try {
-        var latest = dl.url;
-        if (!latest && dl.resolve) latest = await Promise.race([
-          dl.resolve().catch(function () { return null; }),
-          new Promise(function (resolve) { window.setTimeout(function () { resolve(null); }, dl.wait); })
-        ]);
-        input.value = latest || input.value;
+        var url = dl.resolve ? await dl.resolve() : portableUrl();
+        input.value = url || input.value;
         if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('Clipboard unavailable');
         await navigator.clipboard.writeText(input.value);
         status.textContent = 'Đã sao chép. Mở Chrome, dán vào thanh địa chỉ rồi nhấn Enter.';

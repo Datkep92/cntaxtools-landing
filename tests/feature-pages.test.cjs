@@ -70,6 +70,9 @@ for (const { slug, title, image } of featurePages) {
     assert.match(html, /href="\.\.\/"/, 'Có liên kết về trang chủ');
     assert.ok((html.match(/href="\.\.\/[a-z-]+\/"/g) || []).length >= 8, 'Có điều hướng tới các trang con khác');
     assert.match(html, /data-dl/, 'Có nút tải chính thức');
+    assert.match(html, /<script src="\.\.\/assets\/js\/latest-download\.js\?v=20261130-v1917g" defer><\/script>/, 'Nạp script cập nhật bản tải mới nhất');
+    assert.match(html, /data-dl-kind="setup"/, 'Liên kết bản cài đặt được script cập nhật');
+    assert.match(html, /<span data-dl-ver>v1\.9\.17<\/span>/, 'Có nhãn phiên bản dự phòng');
     const zalo = /<a class="zalo-float"[\s\S]*?<\/a>/.exec(html);
     assert.ok(zalo && zalo[0].includes('https://zalo.me/0932155035'), 'Có nút Zalo hỗ trợ nổi');
     assert.ok(!zalo[0].includes('<b>'), 'Không hiển thị số điện thoại trên nút nổi');
@@ -140,10 +143,14 @@ test('trang chủ chỉ giới thiệu ngắn, tải và lịch sử; chi tiết
 });
 
 test('phiên bản tải trên toàn bộ trang con khớp bản đã phát hành', () => {
-  const script = fs.readFileSync(path.join(root, 'assets/js/main.js'), 'utf8');
-  const version = /var VERSION = 'v([^']+)'/.exec(script)[1];
-  assert.equal(version, '1.9.16');
+  const builder = fs.readFileSync(path.join(root, 'tools/build-feature-pages.cjs'), 'utf8');
+  const version = /const VERSION = '([^']+)'/.exec(builder)[1];
+  assert.equal(version, '1.9.17');
   for (const slug of allPages) {
-    assert.ok(!readPage(slug).includes('1.9.14'), `${slug} còn nhắc bản cũ`);
+    const html = readPage(slug);
+    assert.ok(!html.includes('1.9.14'), `${slug} còn nhắc bản cũ`);
+    assert.ok(!html.includes('CN-Tax-Tools-v1.9.16.exe'), `${slug} còn link EXE bản cũ`);
+    assert.ok(!html.includes('CN-Tax-Tools-Setup-v1.9.16.exe'), `${slug} còn link cài bản cũ`);
+    assert.ok(html.includes(`CN-Tax-Tools-v${version}.exe`), `${slug} chưa trỏ tới bản hiện tại`);
   }
 });

@@ -6,7 +6,7 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const ORIGIN = 'https://cntaxtools.com';
 const LASTMOD = '2026-11-29';
-const VERSION = '1.9.16';
+const VERSION = '1.9.17';
 const dl = `https://github.com/Datkep92/HoaDonNhe/releases/download/v${VERSION}/CN-Tax-Tools-v${VERSION}.exe`;
 const setup = `https://github.com/Datkep92/HoaDonNhe/releases/download/v${VERSION}/CN-Tax-Tools-Setup-v${VERSION}.exe`;
 
@@ -344,7 +344,7 @@ const supports = [
       ]],
       ['Tải bản mới', [
         'Chỉ tải từ link chính thức trên cntaxtools.com hoặc kho phát hành được liên kết từ đây.',
-        'Phiên bản đang cung cấp là v1.9.16. Sau khi tải, xem hướng dẫn mở ứng dụng trên Windows và các bước kiểm tra nếu bị cảnh báo bảo mật.'
+        `Phiên bản đang cung cấp là v${VERSION}. Sau khi tải, xem hướng dẫn mở ứng dụng trên Windows và các bước kiểm tra nếu bị cảnh báo bảo mật.`
       ]]
     ]
   }
@@ -469,7 +469,7 @@ ${schema(page)}
     <nav class="fx-head__nav" aria-label="Liên kết chính">
       <a href="../huong-dan/">Hướng dẫn</a><a href="../cau-hoi-thuong-gap/">Hỏi đáp</a><a href="../lien-he/">Liên hệ</a>
     </nav>
-    <a class="fx-dl" href="${dl}" data-dl>Tải v${VERSION}</a>
+    <a class="fx-dl" href="${dl}" data-dl>Tải <span data-dl-ver>v${VERSION}</span></a>
   </div>
 </header>
 <main id="main" class="fx-wrap">
@@ -479,9 +479,9 @@ ${schema(page)}
     <h1>${esc(page.h1)}</h1>
     <p class="fx-lead">${esc(page.intro)}</p>
     <div class="fx-actions">
-      <a class="fx-btn fx-btn--primary" href="${dl}" data-dl>Tải ứng dụng v${VERSION}</a>
+      <a class="fx-btn fx-btn--primary" href="${dl}" data-dl>Tải ứng dụng <span data-dl-ver>v${VERSION}</span></a>
       <a class="fx-btn" href="../huong-dan/">Xem hướng dẫn sử dụng</a>
-      <a class="fx-btn fx-btn--ghost" href="${setup}">Bản cài đặt</a>
+      <a class="fx-btn fx-btn--ghost" href="${setup}" data-dl data-dl-kind="setup">Bản cài đặt</a>
     </div>
     <nav class="fx-topics" aria-label="Các tab chức năng">
       ${topicsHtml(page.slug)}
@@ -513,6 +513,7 @@ ${schema(page)}
     </nav>
   </div>
 </footer>
+<script src="../assets/js/latest-download.js?v=20261130-v1917g" defer></script>
 </body>
 </html>
 `;

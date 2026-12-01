@@ -14,7 +14,7 @@ function readOptionalPage(relativePath) {
 }
 
 test('current HTML and JavaScript downloads agree, including no-script fallbacks', () => {
-  assert.equal(version, '1.9.17', 'homepage fallback stays on v1.9.17');
+  assert.equal(version, '1.9.18', 'homepage fallback stays on v1.9.18');
   const current = html.replace(/<article class="release-entry">[\s\S]*?<\/article>/g, '');
   const links = [...current.matchAll(/https:\/\/github\.com\/Datkep92\/HoaDonNhe\/releases\/download\/([^"\s<>]+)/g)];
   assert.ok(links.length >= 8);
@@ -37,9 +37,9 @@ test('latest release source loads before the homepage script', () => {
   assert.ok(latestAt >= 0, 'latest-download.js is loaded');
   assert.ok(mainAt >= 0, 'main.js is loaded');
   assert.ok(latestAt < mainAt, 'latest-download.js must load before main.js');
-  assert.ok(html.includes('assets/js/latest-download.js?v=20261130-v1917g'));
-  assert.ok(html.includes('assets/js/main.js?v=20261130-v1917g'));
-  assert.ok(html.includes('assets/js/admin.js?v=20261130-v1917g'));
+  assert.ok(html.includes('assets/js/latest-download.js?v=20261202-v1918g'));
+  assert.ok(html.includes('assets/js/main.js?v=20261202-v1918g'));
+  assert.ok(html.includes('assets/js/admin.js?v=20261202-v1918g'));
 });
 
 test('canonical download pages use the shared loader without a fallback timer', () => {

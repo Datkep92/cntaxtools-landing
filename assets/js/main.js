@@ -184,19 +184,19 @@
      Chưa có kết quả API thì dùng bản dự phòng ngay trong trang, không làm
      mất lượt tải; khi API về, mọi link/copy sẽ theo phiên bản mới. */
   var dl = { url: null, resolve: null, wait: 3000 };
-  var VERSION = 'v1.9.17';
+  var VERSION = 'v1.9.18';
   var state = window.CNTaxLatestDownload || null;
 
   function portableUrl() {
     return (state && state.portableUrl) ||
-      'https://github.com/Datkep92/HoaDonNhe/releases/download/v1.9.17/CN-Tax-Tools-v1.9.17.exe';
+      'https://github.com/Datkep92/HoaDonNhe/releases/download/v1.9.18/CN-Tax-Tools-v1.9.18.exe';
   }
   function setupUrl() {
     return (state && state.setupUrl) ||
-      'https://github.com/Datkep92/HoaDonNhe/releases/download/v1.9.17/CN-Tax-Tools-Setup-v1.9.17.exe';
+      'https://github.com/Datkep92/HoaDonNhe/releases/download/v1.9.18/CN-Tax-Tools-Setup-v1.9.18.exe';
   }
   function portableName() {
-    return (state && state.portableName) || 'CN-Tax-Tools-v1.9.17.exe';
+    return (state && state.portableName) || 'CN-Tax-Tools-v1.9.18.exe';
   }
   function resolveLatest() {
     if (!state || !state.ready) return Promise.resolve(portableUrl());

@@ -5,8 +5,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const ORIGIN = 'https://cntaxtools.com';
-const LASTMOD = '2026-11-29';
-const VERSION = '1.9.17';
+const LASTMOD = '2026-12-02';
+const VERSION = '1.9.18';
 const dl = `https://github.com/Datkep92/HoaDonNhe/releases/download/v${VERSION}/CN-Tax-Tools-v${VERSION}.exe`;
 const setup = `https://github.com/Datkep92/HoaDonNhe/releases/download/v${VERSION}/CN-Tax-Tools-Setup-v${VERSION}.exe`;
 
@@ -455,7 +455,7 @@ function pageHtml(page) {
 <meta name="twitter:image" content="${ORIGIN}/assets/img/og-cover.png">
 <link rel="icon" type="image/png" sizes="64x64" href="../assets/img/app-icon.png">
 <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
-<link rel="stylesheet" href="../assets/css/features.css?v=20261129-v1916g">
+<link rel="stylesheet" href="../assets/css/features.css?v=20261202-v1918g">
 <script type="application/ld+json">
 ${schema(page)}
 </script>
@@ -513,7 +513,7 @@ ${schema(page)}
     </nav>
   </div>
 </footer>
-<script src="../assets/js/latest-download.js?v=20261130-v1917g" defer></script>
+<script src="../assets/js/latest-download.js?v=20261202-v1918g" defer></script>
 </body>
 </html>
 `;
@@ -522,7 +522,7 @@ ${schema(page)}
 function sitemap() {
   const urls = [
     ['', LASTMOD, 'weekly', '1.0'],
-    ['huong-dan/', '2026-11-29', 'monthly', '0.8'],
+    ['huong-dan/', '2026-12-02', 'monthly', '0.8'],
     ['phan-loai-hoa-don/', '2026-11-06', 'weekly', '0.9'],
     ['tai-hoa-don-goc/', '2026-11-06', 'weekly', '0.9'],
     ...features.map(p => [p.slug + '/', LASTMOD, 'monthly', '0.8']),

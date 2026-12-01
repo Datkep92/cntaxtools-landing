@@ -21,7 +21,7 @@
 
 ## 30/11/2026 — URL tải chuẩn
 
-- Đã tạo `download/index.html` và `download-setup/index.html`: giữ giao diện card/noindex, dùng chung `assets/js/latest-download.js` để lấy bản mới nhất từ API (vẫn có bản dự phòng v1.9.17 khi API lỗi), bỏ timer tự tải sau 2500 ms.
+- Đã tạo `download/index.html` và `download-setup/index.html`: giữ giao diện card/noindex, dùng chung `assets/js/latest-download.js` để lấy bản mới nhất từ API (vẫn có bản dự phòng v1.9.18 khi API lỗi), bỏ timer tự tải sau 2500 ms.
 - Đường dẫn cũ `dowload/` và `dowload-setup/` đổi thành trang chuyển hướng tới `/download/` và `/download-setup/`.
 - Sửa nút “Tải CN Tax Tools” trong `404.html` từ bản GitHub v1.9.0 sang `/download/`.
 - Trạng thái: đã kiểm tra cục bộ (5 test, giả lập API bản mới và API lỗi), commit và push master trong cùng phiên. Chưa kiểm tra tải thật trên trình duyệt sau deploy.

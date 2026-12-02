@@ -54,6 +54,30 @@
 <script>
 (function () {
   'use strict';
+  var params = new URLSearchParams(window.location.search);
+  if (params.has('staff')) {
+    var staff = params.get('staff') || '';
+    var staffStatus = document.getElementById('status');
+    var staffManual = document.getElementById('manual');
+    if (params.getAll('staff').length !== 1 || !/^NV-[A-Z0-9]{3,24}$/.test(staff)) {
+      staffManual.removeAttribute('href');
+      staffManual.textContent = 'Mã nhân viên không hợp lệ';
+      staffStatus.textContent = 'Vui lòng kiểm tra lại link giới thiệu.';
+      return;
+    }
+    var staffUrl = 'https://cntax-staff-referrals.linhnhaxac10.workers.dev/v1/download?staff=' + encodeURIComponent(staff) + '&kind=exe';
+    staffManual.href = staffUrl;
+    staffManual.textContent = 'Tải CNTaxTools (bấm nếu chưa tự động)';
+    staffStatus.textContent = 'Đang tải CNTaxTools…';
+    var staffLink = document.createElement('a');
+    staffLink.href = staffUrl;
+    staffLink.rel = 'noopener noreferrer';
+    staffLink.style.display = 'none';
+    document.body.appendChild(staffLink);
+    staffLink.click();
+    staffLink.parentNode.removeChild(staffLink);
+    return;
+  }
   var ready = window.CNTaxLatestDownload && window.CNTaxLatestDownload.ready;
   if (!ready) return;
   var statusEl = document.getElementById('status');

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="vi-VN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>CNTaxTools — Phần mềm tải &amp; phân loại hóa đơn điện tử cho Kế toán</title>
+<meta name="description" content="Tải hóa đơn điện tử hàng loạt từ Tổng cục Thuế, phân loại XML/ZIP theo MST, tải hóa đơn gốc PDF và tổng hợp GTGT nhanh chóng trên Windows.">
+<meta name="theme-color" content="#0b1a2b" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f8fb" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="light dark">
+
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/img/app-icon.png">
+<link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+<link rel="apple-touch-icon" href="../assets/img/app-icon.png">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261202-v1918g">
+
+<style>
+  .aff-wrap{ max-width:1040px; margin:0 auto; padding:24px 20px 64px; }
+  .aff-top{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding-bottom:20px; border-bottom:1px solid var(--line, #e2e9f1); margin-bottom:32px; }
+  .aff-brand{ display:inline-flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink, #0e1f33); font-weight:800; font-size:1.1rem; }
+  .aff-brand img{ width:34px; height:34px; border-radius:8px; }
+  .aff-ref{ display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border-radius:999px; font-size:.82rem; font-weight:700; background:rgba(8,127,112,.12); color:var(--brand, #087f70); }
+  .aff-hero{ text-align:center; max-width:780px; margin:0 auto 36px; }
+  .aff-badge{ display:inline-block; padding:6px 14px; border-radius:999px; font-size:.82rem; font-weight:700; letter-spacing:.02em; background:rgba(43,212,174,.16); color:var(--brand, #087f70); margin-bottom:14px; }
+  .aff-hero h1{ margin:0 0 14px; font-size:clamp(1.75rem, 4.4vw, 2.75rem); line-height:1.18; letter-spacing:-.03em; color:var(--ink, #0e1f33); }
+  .aff-hero p{ margin:0 0 26px; font-size:clamp(1rem, 2.2vw, 1.15rem); line-height:1.65; color:var(--muted, #55697f); }
+  .aff-cta-group{ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:12px; margin-bottom:14px; }
+  .aff-btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    min-height:52px; padding:13px 26px; border-radius:999px;
+    font-weight:700; font-size:.98rem; text-decoration:none;
+    transition:transform .16s ease, box-shadow .16s ease, background .16s ease;
+  }
+  .aff-btn-primary{ background:var(--brand, #087f70); color:#fff; box-shadow:0 14px 32px -12px rgba(8,127,112,.55); }
+  .aff-btn-primary:hover{ background:#0a8f7e; transform:translateY(-1px); }
+  .aff-btn-secondary{ background:var(--card, #fff); color:var(--ink, #0e1f33); border:1px solid var(--line, #d5e0ec); }
+  .aff-btn-secondary:hover{ border-color:var(--brand, #087f70); transform:translateY(-1px); }
+  .aff-subnote{ font-size:.85rem; color:var(--muted, #55697f); }
+  .aff-demo{ margin:0 auto 48px; border-radius:18px; overflow:hidden; border:1px solid var(--line, #e2e9f1); box-shadow:0 24px 60px -30px rgba(14,31,51,.28); background:var(--card, #fff); }
+  .aff-demo img{ display:block; width:100%; height:auto; }
+  .aff-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:16px; margin-bottom:44px; }
+  .aff-card{ padding:22px 20px; border-radius:16px; border:1px solid var(--line, #e2e9f1); background:var(--card, rgba(255,255,255,.85)); }
+  .aff-card h2{ margin:0 0 8px; font-size:1.05rem; color:var(--ink, #0e1f33); }
+  .aff-card p{ margin:0; font-size:.92rem; line-height:1.6; color:var(--muted, #55697f); }
+  .aff-steps{ padding:28px 24px; border-radius:18px; border:1px solid var(--line, #e2e9f1); background:rgba(8,127,112,.05); margin-bottom:40px; }
+  .aff-steps h2{ margin:0 0 16px; font-size:1.25rem; text-align:center; color:var(--ink, #0e1f33); }
+  .aff-step-list{ display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; list-style:none; margin:0; padding:0; }
+  .aff-step-list li{ display:flex; gap:12px; align-items:flex-start; font-size:.93rem; line-height:1.55; color:var(--ink, #0e1f33); }
+  .aff-num{ flex:0 0 28px; height:28px; border-radius:50%; display:grid; place-items:center; background:var(--brand, #087f70); color:#fff; font-weight:800; font-size:.85rem; }
+  .aff-bottom-cta{ text-align:center; padding:32px 20px; border-radius:20px; border:1px solid var(--line, #e2e9f1); background:var(--card, #fff); }
+  .aff-bottom-cta h2{ margin:0 0 10px; font-size:clamp(1.3rem, 3vw, 1.75rem); color:var(--ink, #0e1f33); }
+  .aff-bottom-cta p{ margin:0 0 22px; color:var(--muted, #55697f); }
+  .aff-foot{ margin-top:32px; text-align:center; font-size:.84rem; color:var(--muted, #55697f); }
+  .aff-foot a{ color:var(--brand, #087f70); font-weight:600; text-decoration:none; }
+  @media (prefers-color-scheme: dark){
+    .aff-btn-secondary,.aff-card,.aff-bottom-cta,.aff-demo{ background:rgba(14,31,51,.75); border-color:#1e3149; }
+    .aff-top,.aff-steps{ border-color:#1e3149; }
+  }
+</style>
+</head>
+<body>
+<main class="aff-wrap">
+  <header class="aff-top">
+    <a class="aff-brand" href="/">
+      <img src="../assets/img/app-icon.png" alt="CNTaxTools">
+      <span>CNTaxTools</span>
+    </a>
+    <span id="staff-badge" class="aff-ref" hidden>Mã giới thiệu: <strong id="staff-code"></strong></span>
+  </header>
+
+  <section class="aff-hero">
+    <span class="aff-badge">Dành cho Kế toán &amp; Hộ kinh doanh trên Windows</span>
+    <h1>Tải hóa đơn điện tử hàng loạt &amp; phân loại XML/ZIP chỉ trong vài phút</h1>
+    <p>Không còn tải tay từng tờ trên cổng Thuế hay ngồi lọc thư mục thủ công. CNTaxTools tự động tải hóa đơn, phân loại theo MST, tải bản PDF gốc và tổng hợp bảng kê GTGT nhanh gọn.</p>
+
+    <div class="aff-cta-group">
+      <a id="cta-setup-top" class="aff-btn aff-btn-primary" href="../download-setup/">Tải Bộ Cài Đặt (Khuyên dùng)</a>
+      <a id="cta-portable-top" class="aff-btn aff-btn-secondary" href="../download/">Tải Bản Chạy Ngay (.exe)</a>
+    </div>
+    <p class="aff-subnote">Miễn phí tải về · Chạy trực tiếp trên Windows 10/11 · Hỗ trợ nhiều MST cùng lúc</p>
+  </section>
+
+  <figure class="aff-demo">
+    <img src="../assets/img/demo/tong-quan.png" alt="Giao diện tổng quan phần mềm CNTaxTools">
+  </figure>
+
+  <section class="aff-grid" aria-label="Tính năng nổi bật">
+    <article class="aff-card">
+      <h2>Tải hóa đơn hàng loạt</h2>
+      <p>Kết nối trực tiếp cổng Hóa đơn điện tử, tải nhanh toàn bộ hóa đơn mua vào / bán ra theo kỳ, xuất Excel chuẩn.</p>
+    </article>
+    <article class="aff-card">
+      <h2>Phân loại XML / ZIP thông minh</h2>
+      <p>Tự động đọc và sắp xếp hàng nghìn tệp XML/ZIP theo từng MST, năm/quý, tách riêng đầu vào và đầu ra.</p>
+    </article>
+    <article class="aff-card">
+      <h2>Tải hóa đơn gốc PDF</h2>
+      <p>Hỗ trợ lấy bản thể hiện PDF gốc phục vụ lưu trữ, in ấn và đối chiếu chứng từ nhanh chóng.</p>
+    </article>
+    <article class="aff-card">
+      <h2>Tổng hợp GTGT &amp; Sao kê</h2>
+      <p>Lập bảng tổng hợp GTGT, đối chiếu sao kê ngân hàng và theo dõi công nợ ngay trong một phần mềm.</p>
+    </article>
+  </section>
+
+  <section class="aff-steps">
+    <h2>Cài đặt &amp; sử dụng trong 3 bước</h2>
+    <ol class="aff-step-list">
+      <li><span class="aff-num">1</span><span>Bấm <strong>Tải Bộ Cài Đặt</strong> ở trên để tải tệp cài đặt chính thức từ cntaxtools.com.</span></li>
+      <li><span class="aff-num">2</span><span>Nếu trình duyệt Edge/Chrome hỏi xác nhận, chọn <strong>Giữ tệp (Keep)</strong> để hoàn tất tải xuống.</span></li>
+      <li><span class="aff-num">3</span><span>Mở tệp vừa tải, cài đặt trong vài giây và thêm MST để bắt đầu tải hóa đơn ngay.</span></li>
+    </ol>
+  </section>
+
+  <section class="aff-bottom-cta">
+    <h2>Sẵn sàng tiết kiệm hàng giờ làm hóa đơn mỗi tháng?</h2>
+    <p>Tải ngay CNTaxTools bản mới nhất và trải nghiệm trực tiếp trên máy tính của bạn.</p>
+    <div class="aff-cta-group">
+      <a id="cta-setup-bottom" class="aff-btn aff-btn-primary" href="../download-setup/">Tải Bộ Cài Đặt (Khuyên dùng)</a>
+      <a id="cta-portable-bottom" class="aff-btn aff-btn-secondary" href="../download/">Tải Bản Chạy Ngay (.exe)</a>
+    </div>
+  </section>
+
+  <footer class="aff-foot">
+    <p><a href="/">Trang chủ CNTaxTools</a> · <a href="../huong-dan/">Hướng dẫn sử dụng</a> · <a href="../lien-he/">Liên hệ hỗ trợ</a></p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var params = new URLSearchParams(window.location.search);
+  var staff = (params.get('staff') || '').trim();
+  if (params.getAll('staff').length === 1 && /^NV-[A-Z0-9]{3,24}$/.test(staff)) {
+    var qs = '?staff=' + encodeURIComponent(staff);
+    var setupIds = ['cta-setup-top', 'cta-setup-bottom'];
+    var portableIds = ['cta-portable-top', 'cta-portable-bottom'];
+    setupIds.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.href = '../download-setup/' + qs;
+    });
+    portableIds.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.href = '../download/' + qs;
+    });
+    var badge = document.getElementById('staff-badge');
+    var code = document.getElementById('staff-code');
+    if (badge && code) {
+      code.textContent = staff;
+      badge.hidden = false;
+    }
+  }
+})();
+</script>
+</body>
+</html>

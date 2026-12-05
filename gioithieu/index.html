@@ -35,6 +35,8 @@
 .gi-plan p{margin:0;color:var(--ink-2);font-size:.92rem}
 .gi-plan a{margin-top:auto;font-weight:700;color:var(--brand-ink)}
 .gi-shot{display:block;width:100%;height:auto;border-radius:var(--r-md);border:1px solid var(--line);box-shadow:var(--sh-2)}
+.who-link{margin-top:14px;font-weight:700;color:var(--brand-ink);font-size:.9rem}
+.who-list{padding-bottom:0}
 </style>
 </head>
 <body>
@@ -43,6 +45,7 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <symbol id="i-dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></symbol>
 <symbol id="i-msg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.3 2 2 5.9 2 10.7c0 2.8 1.4 5.2 3.7 6.8-.1 1.2-.7 2.9-1.6 4.1 1.8-.2 3.9-1 5.2-2 0 .1.1.1.2.1h.3A8.6 8.6 0 0 0 12 20c5.7 0 10-3.9 10-8.7S17.7 2 12 2zm5 11.9c-.2.6-1 1.1-1.7 1.2-.5.1-1 .2-1.6-.1s-.9-.7-1.4-1.1c-.5-.4-1-.7-1.5-1.1-.6-.5-1.1-1.1-1.2-1.7-.1-.6.1-1.2.6-1.6.4-.3.9-.4 1.3-.2l.6.6c.2.2.4.3.5.5.1.3 0 .5-.1.7l-.3.4c-.1.1-.2.3 0 .5.2.3.4.5.7.8.3.3.5.4.8.6.2.1.4.1.5 0l.4-.4c.2-.2.4-.2.7-.1.2.1.4.2.6.4.2.3.1.7 0 1z"/></symbol>
 </svg>
 
@@ -69,7 +72,7 @@
     <span class="pill pill--dark"><span class="pill__dot"></span> Windows 10 / 11 · Kế toán nội bộ dùng miễn phí</span>
     <h1>Hóa đơn, dòng tiền, công nợ — <em>một chỗ, trên máy bạn</em></h1>
     <p class="lead">
-      CNTaxTools tự tải hóa đơn điện tử từ cổng thuế cho từng MST, tách hàng hóa,
+      CNTaxTools tự tải hóa đơn điện tử và tờ khai từ cổng thuế cho từng MST, tách hàng hóa,
       đối chiếu sao kê và tính công nợ. Không qua trung gian, không cần nhập tay.
     </p>
     <div class="cta-row cta-row--hero">
@@ -92,7 +95,7 @@
   <div class="wrap">
     <div class="sec-head sec-head--center">
       <span class="eyebrow">Làm được gì</span>
-      <h2>Ba việc tốn thời gian nhất, làm trong vài phút</h2>
+      <h2>Việc tốn thời gian nhất, làm trong vài phút</h2>
     </div>
     <div class="who">
       <article class="who-card">
@@ -104,6 +107,18 @@
           <li><svg aria-hidden="true"><use href="#i-check"/></svg> XML, Excel, bảng kê cho từng MST</li>
           <li><svg aria-hidden="true"><use href="#i-check"/></svg> Tự thử lại khi cổng bận</li>
         </ul>
+        <a class="who-link" href="../tra-cuu-va-tai/">Chi tiết →</a>
+      </article>
+      <article class="who-card">
+        <div class="who-head">
+          <i><svg aria-hidden="true"><use href="#i-clock"/></svg></i>
+          <div><h3>Theo dõi &amp; tải tờ khai</h3><p>Tờ khai về máy theo từng MST</p></div>
+        </div>
+        <ul class="who-list">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg> Xem hồ sơ đã nộp: tờ khai, thông báo, tệp đính kèm</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg> Tải hàng loạt XML, ZIP, PDF cho nhiều năm</li>
+        </ul>
+        <a class="who-link" href="../to-khai-thue/">Chi tiết →</a>
       </article>
       <article class="who-card">
         <div class="who-head">
@@ -114,6 +129,7 @@
           <li><svg aria-hidden="true"><use href="#i-check"/></svg> Báo rõ dòng lệch cần xem lại</li>
           <li><svg aria-hidden="true"><use href="#i-check"/></svg> Sổ tiền gửi và sổ quỹ cùng chỗ</li>
         </ul>
+        <a class="who-link" href="../sao-ke-ngan-hang/">Chi tiết →</a>
       </article>
       <article class="who-card">
         <div class="who-head">
@@ -124,6 +140,7 @@
           <li><svg aria-hidden="true"><use href="#i-check"/></svg> Xuất theo đúng bộ lọc đang xem</li>
           <li><svg aria-hidden="true"><use href="#i-check"/></svg> Tổng hợp GTGT theo quý</li>
         </ul>
+        <a class="who-link" href="../du-lieu/">Chi tiết →</a>
       </article>
     </div>
   </div>

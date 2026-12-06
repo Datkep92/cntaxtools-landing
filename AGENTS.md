@@ -6,7 +6,7 @@
 - Root index.html, assets/css/style.css, assets/js/main.js and assets/js/admin.js provide the landing UI. phan-loai-hoa-don/index.html is the separate built organizer tool. It has a strict inline CSP; do not load the landing stylesheet globally into it.
 - download/index.html is the single ad landing for the two old download URLs; download-setup/index.html only forwards to it (staff code preserved), so old links keep working. Both share assets/css/style.css (the landing components live there: .hero, .feats, .dl-plan, .dl-flow, .dl-faq, .dl-foot) and keep every install link on the shared latest-download.js loader plus the ?staff= referral code; the noindex/shared-loader expectations in tests/release-downloads.test.cjs apply to both. The homepage reuses the same hero and feature-list components.
 - Bump the stylesheet/script query version in index.html after changes to avoid stale browser cache.
-- After each finished change: commit locally and push master (the user asked for push to happen without asking again), then check that HEAD equals origin/master.
+- After each finished change: commit locally. **Do not push.** The published site is what the user reviews; nothing goes to master until the user explicitly asks for it (they said this on 06/12/2026 after a redesign reached the live site before they saw it).
 
 ## Run / test
 - Serve locally: `python3 -m http.server 8765 --bind 127.0.0.1` from the root.
@@ -19,7 +19,8 @@
 
 ## Homepage interface layer (2026 redesign)
 - The homepage look lives in assets/css/home26.css, loaded in index.html after assets/css/style.css and scoped under `body.nx26`; style.css stays untouched because download/ and gioi-thieu/ share it. Keep tests/release-downloads.test.cjs green: the exact `?v=20261202-v1918g` strings for latest-download.js, main.js and admin.js, one `<h1>`, and every top-level .exe link on v1.9.18.
-- 3D is NOT on the page. assets/js/hero3d.js (invoice stack) and assets/js/three.min.js (608 KB, r149 UMD) are kept unreferenced until the user picks a direction. Before building any 3D or animated background, show options with previews first: tests/hero-options.html holds four scenario mockups (A invoice trays, B card wall, C single sheet, D no 3D). The user decides; never ship a scene straight to the page, and send a real screenshot before calling it done.
+- 3D is NOT on the page. assets/js/hero3d.js (scenario A, invoice trays) and assets/js/three.min.js (608 KB, r149 UMD) sit in the repo unreferenced; index.html loads neither and does not load home26.css, so the live page keeps the original style.css look until the user approves. Do not wire them in without the user saying so, and do not push before they have seen a real screenshot.
+- Before building any 3D or animated background, show options with previews first: tests/hero-options.html holds four static scenario mockups (A invoice trays, B card wall, C single sheet, D no 3D). The user picked A on 06/12/2026; the scene is being tuned on the local server only, and its preview page (tests/hero-a-preview.html) is a placeholder while unpublished.
 - Reduced motion and no-WebGL both fall back to the static screenshot, which must stay good on its own.
 
 ## Confirmed identity / contacts

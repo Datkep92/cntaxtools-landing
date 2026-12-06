@@ -4,99 +4,74 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Đang tải bộ cài CNTaxTools…</title>
+<title>Đang chuyển tới trang tải CNTaxTools…</title>
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/img/app-icon.png">
+<!-- Hai địa chỉ tải cũ (/download/ và /download-setup/) nay gộp về một trang
+     duy nhất. Trang này chỉ chuyển tiếp, giữ nguyên mã giới thiệu trên đường dẫn. -->
+<noscript><meta http-equiv="refresh" content="0; url=../download/"></noscript>
 <style>
-  :root{ --brand:#087f70; --mint:#2bd4ae; --ink:#0e1f33; --muted:#55697f; --bg:#f5f8fb; --line:#e2e9f1; }
-  @media (prefers-color-scheme: dark){ :root{ --ink:#e9f1f8; --muted:#92a6ba; --bg:#070e18; --line:#1e3149; } }
+  :root{ --brand:#0b6f63; --ink:#10202b; --muted:#566b7d; --bg:#f6f8f9; --line:#e0e7ea; --card:#fff; }
+  @media (prefers-color-scheme: dark){ :root{ --ink:#e8eff2; --muted:#9aacb8; --bg:#0b1419; --line:#22333d; --card:#121f27; --brand:#46c2ac; } }
   *,*::before,*::after{ box-sizing:border-box; }
   html{ -webkit-text-size-adjust:100%; }
   body{
-    margin:0; min-height:100dvh; display:grid; place-items:center; padding:26px;
-    font-family:"Segoe UI Variable Display","Segoe UI",Inter,system-ui,-apple-system,Arial,sans-serif;
-    color:var(--muted); background:var(--bg); text-align:center;
-    background-image:radial-gradient(46% 40% at 16% 6%,rgba(43,212,174,.20),transparent 62%),radial-gradient(44% 40% at 84% 94%,rgba(8,127,112,.20),transparent 64%);
+    margin:0; min-height:100dvh; display:grid; place-items:center; padding:24px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    color:var(--muted); background:var(--bg); text-align:center; line-height:1.6;
   }
   .card{
-    width:min(100%,520px); padding:34px 28px 28px; border:1px solid var(--line); border-radius:22px;
-    background:rgba(255,255,255,.82); box-shadow:0 24px 60px -30px rgba(8,127,112,.45);
+    width:min(100%,460px); padding:32px 24px 24px;
+    border:1px solid var(--line); border-radius:12px; background:var(--card);
   }
-  @media (prefers-color-scheme: dark){ .card{ background:rgba(14,31,51,.72); } }
-  .ico{
-    width:56px; height:56px; margin:0 auto 16px; display:grid; place-items:center; border-radius:50%;
-    background:linear-gradient(135deg,var(--brand),var(--mint)); color:#fff; font-size:26px; font-weight:800;
-  }
-  h1{ margin:0 0 10px; font-size:clamp(1.3rem,4.5vw,1.7rem); letter-spacing:-.025em; color:var(--ink); }
-  p{ margin:0 0 18px; line-height:1.65; }
+  h1{ margin:0 0 8px; font-size:1.25rem; letter-spacing:-.02em; color:var(--ink); }
+  p{ margin:0 0 16px; font-size:.9375rem; }
   .btn{
-    display:inline-flex; align-items:center; justify-content:center; min-height:50px;
-    padding:12px 24px; border-radius:999px; background:var(--brand); color:#fff;
-    font:inherit; font-size:.95rem; font-weight:700; text-decoration:none;
-    box-shadow:0 14px 32px -12px rgba(8,127,112,.5);
+    display:inline-flex; align-items:center; justify-content:center; min-height:44px;
+    padding:0 20px; border-radius:8px; background:var(--brand); color:#fff;
+    font-weight:650; font-size:.9375rem; text-decoration:none;
   }
-  .btn:hover{ background:#0a8f7e; }
-  .note{ margin-top:18px; font-size:.88rem; }
-  .small{ margin-top:8px; font-size:.82rem; }
-  .small a{ color:var(--brand); font-weight:650; }
-  @media (prefers-reduced-motion: reduce){ *{ transition:none !important; animation:none !important; } }
+  .small{ margin:14px 0 0; font-size:.8125rem; }
+  .small a{ color:var(--brand); }
+  @media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important; } }
 </style>
 </head>
 <body>
 <main class="card">
-  <div class="ico" aria-hidden="true">↓</div>
-  <h1>Đang tải bộ cài CNTaxTools</h1>
-  <p id="status">Đang kiểm tra phiên bản mới nhất…</p>
-  <a id="manual" class="btn" href="https://github.com/Datkep92/HoaDonNhe/releases/download/v1.9.18/CNTaxTools-Setup-v1.9.18.exe">Tải CNTaxTools-Setup-v1.9.18.exe</a>
-  <p class="note">Nếu trình duyệt hỏi “Giữ tệp” (Keep), hãy chọn Giữ. Chỉ tải từ địa chỉ cntaxtools.com.</p>
-  <p class="small"><a href="/">Về trang chủ</a> · <a href="https://github.com/Datkep92/HoaDonNhe/releases/latest">Xem ghi chú phiên bản</a></p>
+  <h1>Trang tải đã được gộp</h1>
+  <p>Đang chuyển bạn tới trang tải CNTaxTools <span data-dl-ver>v1.9.18</span> — cả bộ cài đặt và bản chạy ngay giờ nằm trên một trang.</p>
+  <a class="btn" id="manual" href="../download/">Mở trang tải</a>
+  <p class="small"><a href="../">Về trang chủ</a></p>
 </main>
-<noscript><p><a href="https://github.com/Datkep92/HoaDonNhe/releases/download/v1.9.18/CNTaxTools-Setup-v1.9.18.exe">Tải bộ cài CNTaxTools v1.9.18</a></p></noscript>
+
 <script src="../assets/js/latest-download.js?v=20261202-v1918g"></script>
 <script>
 (function () {
   'use strict';
+
   var params = new URLSearchParams(window.location.search);
+  var STAFF_RE = /^NV-[A-Z0-9]{3,24}$/;
+  var target = '../download/';
+
   if (params.has('staff')) {
     var staff = params.get('staff') || '';
-    var staffStatus = document.getElementById('status');
-    var staffManual = document.getElementById('manual');
-    if (params.getAll('staff').length !== 1 || !/^NV-[A-Z0-9]{3,24}$/.test(staff)) {
-      staffManual.removeAttribute('href');
-      staffManual.textContent = 'Mã nhân viên không hợp lệ';
-      staffStatus.textContent = 'Vui lòng kiểm tra lại link giới thiệu.';
-      return;
+    var valid = params.getAll('staff').length === 1 && STAFF_RE.test(staff);
+    if (!valid) {
+      document.querySelector('.card p').textContent = 'Link giới thiệu không hợp lệ. Hãy mở lại link do admin gửi.';
+      document.getElementById('manual').setAttribute('href', '../download/');
+      return;                       // không chuyển tiếp, để người dùng đọc thông báo
     }
-    var staffUrl = 'https://cntax-staff-referrals.linhnhaxac10.workers.dev/v1/download?staff=' + encodeURIComponent(staff) + '&kind=setup';
-    staffManual.href = staffUrl;
-    staffManual.textContent = 'Tải bộ cài CNTaxTools (bấm nếu chưa tự động)';
-    staffStatus.textContent = 'Đang tải bộ cài CNTaxTools…';
-    var staffLink = document.createElement('a');
-    staffLink.href = staffUrl;
-    staffLink.rel = 'noopener noreferrer';
-    staffLink.style.display = 'none';
-    document.body.appendChild(staffLink);
-    staffLink.click();
-    staffLink.parentNode.removeChild(staffLink);
-    return;
+    target = '../download/?staff=' + encodeURIComponent(staff);
   }
+
+  document.getElementById('manual').setAttribute('href', target);
+
+  /* Chờ một nhịp để lời nhắn kịp hiện, và để latest-download.js điền đúng số
+     phiên bản đang cung cấp trước khi rời trang. */
   var ready = window.CNTaxLatestDownload && window.CNTaxLatestDownload.ready;
-  if (!ready) return;
-  var statusEl = document.getElementById('status');
-  var manual = document.getElementById('manual');
-  ready.then(function (info) {
-    var url = info.setupUrl;
-    var name = info.setupName;
-    manual.href = url;
-    manual.textContent = 'Tải ' + name + ' (bấm nếu chưa tự động)';
-    statusEl.textContent = 'Đã bắt đầu tải ' + name + '.';
-    var a = document.createElement('a');
-    a.href = url;
-    a.setAttribute('download', name);
-    a.rel = 'noopener noreferrer';
-    a.style.display = 'none';
-    document.body.appendChild(a);
-    a.click();
-    a.parentNode.removeChild(a);
-  });
+  var delay = 600;
+  function go() { window.location.replace(target); }
+  if (ready) ready.then(function () { window.setTimeout(go, delay); });
+  else window.setTimeout(go, delay);
 })();
 </script>
 </body>

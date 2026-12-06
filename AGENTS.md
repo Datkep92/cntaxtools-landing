@@ -4,6 +4,7 @@
 - This workspace is Datkep92/cntaxtools-landing, branch master. Work here, not in a temporary clone. Change repository state only through Apelin git tools.
 - Static HTML/CSS/JS: no compiler, npm, Theos, SDK or package build required. GitHub Pages deploys master at https://datkep92.github.io/cntaxtools-landing/.
 - Root index.html, assets/css/style.css, assets/js/main.js and assets/js/admin.js provide the landing UI. phan-loai-hoa-don/index.html is the separate built organizer tool. It has a strict inline CSP; do not load the landing stylesheet globally into it.
+- download/index.html is now the single ad landing for the two old download URLs: it uses assets/css/download.css on top of style.css, keeps every install link on the shared latest-download.js loader, and keeps the ?staff= referral code on those links. download-setup/index.html only forwards to it (staff code preserved), so old links keep working; the noindex/shared-loader expectations in tests/release-downloads.test.cjs still apply to both.
 - Bump the stylesheet/script query version in index.html after changes to avoid stale browser cache.
 
 ## Run / test

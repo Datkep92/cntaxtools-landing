@@ -2,100 +2,431 @@
 <html lang="vi-VN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Đang tải CNTaxTools…</title>
-<style>
-  :root{ --brand:#087f70; --mint:#2bd4ae; --ink:#0e1f33; --muted:#55697f; --bg:#f5f8fb; --line:#e2e9f1; }
-  @media (prefers-color-scheme: dark){ :root{ --ink:#e9f1f8; --muted:#92a6ba; --bg:#070e18; --line:#1e3149; } }
-  *,*::before,*::after{ box-sizing:border-box; }
-  html{ -webkit-text-size-adjust:100%; }
-  body{
-    margin:0; min-height:100dvh; display:grid; place-items:center; padding:26px;
-    font-family:"Segoe UI Variable Display","Segoe UI",Inter,system-ui,-apple-system,Arial,sans-serif;
-    color:var(--muted); background:var(--bg); text-align:center;
-    background-image:radial-gradient(46% 40% at 16% 6%,rgba(43,212,174,.20),transparent 62%),radial-gradient(44% 40% at 84% 94%,rgba(8,127,112,.20),transparent 64%);
-  }
-  .card{
-    width:min(100%,520px); padding:34px 28px 28px; border:1px solid var(--line); border-radius:22px;
-    background:rgba(255,255,255,.82); box-shadow:0 24px 60px -30px rgba(8,127,112,.45);
-  }
-  @media (prefers-color-scheme: dark){ .card{ background:rgba(14,31,51,.72); } }
-  .ico{
-    width:56px; height:56px; margin:0 auto 16px; display:grid; place-items:center; border-radius:50%;
-    background:linear-gradient(135deg,var(--brand),var(--mint)); color:#fff; font-size:28px; font-weight:800;
-  }
-  h1{ margin:0 0 10px; font-size:clamp(1.3rem,4.5vw,1.7rem); letter-spacing:-.025em; color:var(--ink); }
-  p{ margin:0 0 18px; line-height:1.65; }
-  .btn{
-    display:inline-flex; align-items:center; justify-content:center; min-height:50px;
-    padding:12px 24px; border-radius:999px; background:var(--brand); color:#fff;
-    font:inherit; font-size:.95rem; font-weight:700; text-decoration:none;
-    box-shadow:0 14px 32px -12px rgba(8,127,112,.5);
-  }
-  .btn:hover{ background:#0a8f7e; }
-  .note{ margin-top:18px; font-size:.88rem; }
-  .small{ margin-top:8px; font-size:.82rem; }
-  .small a{ color:var(--brand); font-weight:650; }
-  @media (prefers-reduced-motion: reduce){ *{ transition:none !important; animation:none !important; } }
-</style>
+<title>Tải CNTaxTools cho Windows 10 / 11 — bộ cài và bản chạy ngay</title>
+<meta name="description" content="Tải CNTaxTools cho Windows 10/11: bộ cài đặt hoặc bản chạy ngay, kèm ảnh giao diện thật của từng chức năng và ba bước cài trong một phút.">
+<meta name="theme-color" content="#0d2230">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/img/app-icon.png">
+<link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+<link rel="apple-touch-icon" href="../assets/img/app-icon.png">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261206-ui3">
+<link rel="stylesheet" href="../assets/css/download.css?v=20261206-ui3">
 </head>
 <body>
-<main class="card">
-  <div class="ico" aria-hidden="true">↓</div>
-  <h1>Đang tải CNTaxTools</h1>
-  <p id="status">Đang kiểm tra phiên bản mới nhất…</p>
-  <a id="manual" class="btn" href="https://github.com/Datkep92/HoaDonNhe/releases/download/v1.9.18/CN-Tax-Tools-v1.9.18.exe">Tải CN-Tax-Tools-v1.9.18.exe</a>
-  <p class="note">Nếu trình duyệt hỏi “Giữ tệp” (Keep), hãy chọn Giữ. Chỉ tải từ địa chỉ cntaxtools.com.</p>
-  <p class="small"><a href="/">Về trang chủ</a> · <a href="https://github.com/Datkep92/HoaDonNhe/releases/latest">Xem ghi chú phiên bản</a></p>
+<a class="skip" href="#tai">Bỏ qua tới phần tải</a>
+
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="logo" href="../" aria-label="CNTaxTools — về trang chủ">
+      <img src="../assets/img/logo.png" alt="" width="32" height="32" decoding="async">
+      <b><i>CN</i>TaxTools</b>
+    </a>
+    <nav class="dl-nav" aria-label="Liên kết chính">
+      <a href="../">Trang chủ</a>
+      <a href="../huong-dan/">Hướng dẫn</a>
+      <a href="../cau-hoi-thuong-gap/">Hỏi đáp</a>
+      <a href="../lien-he/">Liên hệ</a>
+    </nav>
+    <a class="btn btn--primary hdr-cta" href="#tai" style="margin-left:auto;display:inline-flex">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <span class="hdr-cta-t">Tải về</span>
+    </a>
+  </div>
+</header>
+
+<main id="tai">
+
+<section class="hero dl-hero">
+  <div class="dl-sweep" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="pill pill--dark"><span class="pill__dot"></span> Windows 10 / 11 · đã kiểm trên 64-bit</span>
+    <h1>Tải CNTaxTools về máy tính</h1>
+    <p class="lead">
+      Phần mềm hỗ trợ kế toán cho hộ kinh doanh, công ty nhỏ và người làm kế toán dịch vụ.
+      Tải tệp, mở là dùng — không phải cài thêm trình duyệt hay môi trường nào khác.
+    </p>
+
+    <div class="cta-row cta-row--hero">
+      <a class="btn btn--light btn--lg" href="https://github.com/Datkep92/HoaDonNhe/releases/download/v1.9.18/CN-Tax-Tools-Setup-v1.9.18.exe" data-dl data-dl-kind="setup">
+        <svg aria-hidden="true"><use href="#i-dl"/></svg> Tải bộ cài đặt
+      </a>
+      <a class="btn btn--onDark btn--lg" href="https://zalo.me/g/hdcocpslx09xwpfnh5xz" target="_blank" rel="noopener">
+        <svg aria-hidden="true"><use href="#i-msg"/></svg> Nhóm Zalo hỗ trợ
+      </a>
+    </div>
+
+    <div class="dl-choices">
+      <a class="dl-choice" href="https://github.com/Datkep92/HoaDonNhe/releases/download/v1.9.18/CN-Tax-Tools-v1.9.18.exe" data-dl>
+        <span class="dl-choice__ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </span>
+        <span>
+          <b>Hoặc bản không cần cài đặt</b>
+          <span>Tải file EXE chạy trực tiếp, không tạo shortcut hay mục trong Windows; tiện cho máy dùng USB.</span>
+          <span class="dl-choice__file" data-install-filename>CN-Tax-Tools-v1.9.18.exe</span>
+        </span>
+      </a>
+    </div>
+
+    <ul class="hero-meta">
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg> Miễn phí trong giai đoạn phát triển</li>
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg> Dữ liệu lưu trên máy bạn</li>
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg> Bản đang cung cấp: <span data-dl-ver>v1.9.18</span></li>
+    </ul>
+
+    <p class="install-shortcut"><a href="#cai">Xem ba bước cài đặt bên dưới →</a></p>
+  </div>
+</section>
+
+<section class="sec" id="cai">
+  <div class="wrap">
+    <div class="sec-head sec-head--center">
+      <span class="eyebrow">Cài trong một phút</span>
+      <h2>Từ lúc bấm tải tới lần mở đầu tiên</h2>
+      <p>Ba bước dưới đây là đúng những gì cửa sổ Windows hiện ra. Nếu trình duyệt hoặc Windows hỏi thêm, chỉ tiếp tục khi bạn vừa mở đúng liên kết từ cntaxtools.com.</p>
+    </div>
+
+    <div class="dl-steps">
+      <article class="dl-step">
+        <span class="dl-step__n" aria-hidden="true">1</span>
+        <h3>Tải tệp cài đặt</h3>
+        <p>Bấm <strong>Tải bộ cài đặt</strong> ở trên và đợi tệp tải xong. Đây là liên kết chính thức từ kho phát hành của dự án.</p>
+      </article>
+      <article class="dl-step">
+        <span class="dl-step__n" aria-hidden="true">2</span>
+        <h3>Giữ tệp và cho phép chạy</h3>
+        <p>Nếu Edge hỏi <strong>Giữ tệp (Keep)</strong> thì chọn Giữ. Khi Windows cảnh báo, bấm <strong>Thông tin khác</strong> rồi <strong>Vẫn chạy</strong>.</p>
+        <figure>
+          <img src="../assets/images/install/windows-more-info.png" alt="Cảnh báo Windows SmartScreen với nút Thông tin khác" loading="lazy" decoding="async">
+        </figure>
+      </article>
+      <article class="dl-step">
+        <span class="dl-step__n" aria-hidden="true">3</span>
+        <h3>Mở ứng dụng và thêm MST</h3>
+        <p>Lần đầu mở, ứng dụng chuẩn bị thành phần đi kèm nên có thể mất vài phút — đừng tắt máy. Sau đó thêm mã số thuế và bắt đầu tải hoá đơn.</p>
+        <figure>
+          <img src="../assets/images/install/windows-run-anyway.svg" alt="Minh hoạ nút Vẫn chạy trên Windows" loading="lazy" decoding="async">
+        </figure>
+      </article>
+    </div>
+
+    <p class="dl-fine">
+      <b>Lưu ý:</b> bộ cài chưa có chứng thư ký mã của Windows, nên Windows hoặc Edge có thể cảnh báo.
+      Chỉ tải từ cntaxtools.com hoặc GitHub <strong>Datkep92/HoaDonNhe</strong>. Ứng dụng chỉ chạy trên
+      Windows 10/11 — tệp .exe không mở được trên điện thoại.
+    </p>
+  </div>
+</section>
+
+<section class="sec sec--alt" id="chuc-nang">
+  <div class="wrap">
+    <div class="sec-head sec-head--center">
+      <span class="eyebrow">Chức năng</span>
+      <h2>Trong ứng dụng có gì</h2>
+      <p>Mỗi dòng dưới đây mở ra để xem ảnh giao diện thật và những việc ứng dụng làm được. Ảnh chụp từ chính ứng dụng với dữ liệu thử nghiệm.</p>
+    </div>
+
+    <div class="feats">
+
+      <details class="feat feat--lead" open>
+        <summary>
+          <span class="feat__n">01</span>
+          <span class="feat__t">
+            <b>Tải hoá đơn điện tử hàng loạt</b>
+            <span>Chọn kỳ và chiều mua/bán, ứng dụng tự tải về đúng MST đang làm việc.</span>
+          </span>
+          <span class="feat__x" aria-hidden="true"></span>
+        </summary>
+        <div class="feat__body">
+          <figure>
+            <img src="../assets/img/demo/tra-cuu-va-tai.png" alt="Giao diện tra cứu và tải hoá đơn CNTaxTools với bộ lọc ngày và danh sách kết quả" loading="lazy" decoding="async">
+            <figcaption>Ảnh chụp tab Tra cứu &amp; tải với dữ liệu thử nghiệm.</figcaption>
+          </figure>
+          <ul>
+            <li>Chọn một hoặc cả hai chiều: mua vào, bán ra.</li>
+            <li>Chọn nhóm hoá đơn điện tử có mã, hoá đơn máy tính tiền hoặc cả hai.</li>
+            <li>Tải XML, Excel, HTML và bảng kê; bật tải PDF gốc riêng khi cần.</li>
+            <li>Tự thử lại lượt tải lỗi tạm thời và có thể chạy tải bù cho khoảng trước đó.</li>
+          </ul>
+          <a class="feat__more" href="../tra-cuu-va-tai/">Xem trang tính năng: tra cứu &amp; tải →</a>
+        </div>
+      </details>
+
+      <details class="feat">
+        <summary>
+          <span class="feat__n">02</span>
+          <span class="feat__t">
+            <b>Tổng quan và dòng tiền</b>
+            <span>Nhìn nhanh mua vào, bán ra và các khoản cần kiểm tra.</span>
+          </span>
+          <span class="feat__x" aria-hidden="true"></span>
+        </summary>
+        <div class="feat__body">
+          <figure>
+            <img src="../assets/img/demo/tong-quan.png" alt="Giao diện Tổng quan CNTaxTools: biểu đồ mua vào bán ra, cảnh báo và các thẻ dòng tiền" loading="lazy" decoding="async">
+            <figcaption>Tab Tổng quan của từng MST, số liệu lấy từ cùng kho hoá đơn.</figcaption>
+          </figure>
+          <ul>
+            <li>Theo dõi số liệu mua vào, bán ra và diễn biến theo tháng.</li>
+            <li>Xem nhóm cần xử lý: chứng từ thiếu, hoá đơn chưa có XML gốc.</li>
+            <li>Dòng tiền, công nợ và đối chiếu ngân hàng trên cùng một màn hình.</li>
+          </ul>
+          <a class="feat__more" href="../tong-quan/">Xem trang tính năng: tổng quan →</a>
+        </div>
+      </details>
+
+      <details class="feat">
+        <summary>
+          <span class="feat__n">03</span>
+          <span class="feat__t">
+            <b>Dữ liệu và xuất Excel</b>
+            <span>Lọc, kiểm rồi xuất đúng danh sách đang xem.</span>
+          </span>
+          <span class="feat__x" aria-hidden="true"></span>
+        </summary>
+        <div class="feat__body">
+          <figure>
+            <img src="../assets/img/demo/du-lieu.png" alt="Giao diện Dữ liệu CNTaxTools với danh sách hoá đơn và các nút xuất file" loading="lazy" decoding="async">
+            <figcaption>Tab Dữ liệu: hoá đơn, hàng hoá và đối tác dùng chung bộ lọc.</figcaption>
+          </figure>
+          <ul>
+            <li>Ba nhóm xem: Hoá đơn, Hàng hoá và Đối tác.</li>
+            <li>Đối chiếu bản ghi với XML gốc, đánh dấu chứng từ chưa có nguồn.</li>
+            <li>Xuất danh sách chi tiết, bảng kê, chứng từ MISA hoặc file chuẩn cục thuế.</li>
+          </ul>
+          <a class="feat__more" href="../du-lieu/">Xem trang tính năng: dữ liệu →</a>
+        </div>
+      </details>
+
+      <details class="feat">
+        <summary>
+          <span class="feat__n">04</span>
+          <span class="feat__t">
+            <b>Sao kê ngân hàng và công nợ</b>
+            <span>Nạp sao kê, khớp từng dòng với hoá đơn.</span>
+          </span>
+          <span class="feat__x" aria-hidden="true"></span>
+        </summary>
+        <div class="feat__body">
+          <figure>
+            <img src="../assets/img/demo/sao-ke-ngan-hang.png" alt="Giao diện đối chiếu sao kê ngân hàng và công nợ của CNTaxTools" loading="lazy" decoding="async">
+            <figcaption>Khu vực sao kê: nhập, phân loại và đối chiếu trên một màn hình.</figcaption>
+          </figure>
+          <ul>
+            <li>Nhập sao kê và phân loại từng dòng giao dịch.</li>
+            <li>Đối chiếu với hoá đơn, xem sổ tiền gửi và sổ quỹ cùng lúc.</li>
+            <li>Công nợ chỉ tính phần thanh toán đã xác nhận.</li>
+          </ul>
+          <a class="feat__more" href="../sao-ke-ngan-hang/">Xem trang tính năng: sao kê →</a>
+        </div>
+      </details>
+
+      <details class="feat">
+        <summary>
+          <span class="feat__n">05</span>
+          <span class="feat__t">
+            <b>Tờ khai thuế</b>
+            <span>Đăng nhập cổng DVC theo từng MST và xem hồ sơ ngay trong ứng dụng.</span>
+          </span>
+          <span class="feat__x" aria-hidden="true"></span>
+        </summary>
+        <div class="feat__body">
+          <figure>
+            <img src="../assets/img/demo/to-khai-thue.png" alt="Giao diện tải tờ khai thuế từ DVC và Thuế điện tử trong CNTaxTools" loading="lazy" decoding="async">
+            <figcaption>Tab Tờ khai: chọn kỳ bằng nút, xem hồ sơ và tài liệu đính kèm.</figcaption>
+          </figure>
+          <ul>
+            <li>Chọn Tháng, Quý, Khoảng năm hoặc Khoảng ngày.</li>
+            <li>Xem tờ khai, thông báo và tài liệu đính kèm của hồ sơ.</li>
+            <li>Mở bản đọc XML/ZIP trong ứng dụng, không cần mở thêm phần mềm.</li>
+          </ul>
+          <a class="feat__more" href="../to-khai-thue/">Xem trang tính năng: tờ khai →</a>
+        </div>
+      </details>
+
+      <details class="feat">
+        <summary>
+          <span class="feat__n">06</span>
+          <span class="feat__t">
+            <b>Tải PDF gốc, sổ tay và nhắc việc</b>
+            <span>Lấy bản thể hiện PDF gốc và ghi chú theo hồ sơ MST.</span>
+          </span>
+          <span class="feat__x" aria-hidden="true"></span>
+        </summary>
+        <div class="feat__body">
+          <figure>
+            <img src="../assets/img/demo/cong-cu-ho-tro.png" alt="Giao diện công cụ hỗ trợ tải PDF gốc và sổ tay trong CNTaxTools" loading="lazy" decoding="async">
+            <figcaption>Tab Công cụ hỗ trợ: tải PDF gốc và sổ tay nhắc việc.</figcaption>
+          </figure>
+          <ul>
+            <li>Tải bản thể hiện PDF gốc theo XML của nhiều nhà cung cấp.</li>
+            <li>Phân biệt rõ PDF gốc và bản dựng từ dữ liệu cổng.</li>
+            <li>Sổ tay và nhắc việc đi theo từng hồ sơ MST.</li>
+          </ul>
+          <a class="feat__more" href="../cong-cu-ho-tro/">Xem trang tính năng: PDF gốc &amp; sổ tay →</a>
+        </div>
+      </details>
+
+      <details class="feat">
+        <summary>
+          <span class="feat__n">07</span>
+          <span class="feat__t">
+            <b>Tra cứu MST và CCCD</b>
+            <span>Tra thông tin người nộp thuế theo danh sách có sẵn.</span>
+          </span>
+          <span class="feat__x" aria-hidden="true"></span>
+        </summary>
+        <div class="feat__body">
+          <figure>
+            <img src="../assets/img/demo/tra-cuu-mst.png" alt="Giao diện tra cứu mã số thuế và CCCD trong CNTaxTools" loading="lazy" decoding="async">
+            <figcaption>Tra cứu MST/CCCD với nút tra lại mã lỗi hoặc cần đối chiếu.</figcaption>
+          </figure>
+          <ul>
+            <li>Tra cứu thông tin người nộp thuế cho nhiều dòng trong một lượt.</li>
+            <li>Tự thử lại khi cổng bận và giữ nguyên nội dung đã nhập.</li>
+            <li>Có nút tra lại riêng cho mã lỗi hoặc trường hợp cần đối chiếu.</li>
+          </ul>
+          <a class="feat__more" href="../tra-cuu-mst/">Xem trang tính năng: tra cứu MST →</a>
+        </div>
+      </details>
+
+      <details class="feat">
+        <summary>
+          <span class="feat__n">08</span>
+          <span class="feat__t">
+            <b>Tổng hợp GTGT theo kỳ</b>
+            <span>Bảng đối chiếu thuế theo kỳ, giữ phần lẻ.</span>
+          </span>
+          <span class="feat__x" aria-hidden="true"></span>
+        </summary>
+        <div class="feat__body">
+          <figure>
+            <img src="../assets/img/demo/tong-hop-gtgt.png" alt="Bảng tổng hợp thuế GTGT theo kỳ trong CNTaxTools" loading="lazy" decoding="async">
+            <figcaption>Bảng tổng hợp GTGT là bảng đối chiếu, không phải tờ khai đã chốt.</figcaption>
+          </figure>
+          <ul>
+            <li>Tổng hợp theo kỳ, giữ phần lẻ thay vì làm tròn.</li>
+            <li>Phân biệt số 0 với trường hợp thiếu tiền thuế.</li>
+            <li>Ghi rõ phần chưa phân loại theo suất.</li>
+          </ul>
+          <a class="feat__more" href="../tong-hop-gtgt/">Xem trang tính năng: tổng hợp GTGT →</a>
+        </div>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="hoi-dap">
+  <div class="wrap">
+    <div class="sec-head sec-head--center">
+      <span class="eyebrow">Trước khi tải</span>
+      <h2>Ba câu hỏi hay gặp</h2>
+    </div>
+
+    <div class="dl-faq">
+      <details>
+        <summary>Nên chọn bộ cài đặt hay bản không cần cài đặt?</summary>
+        <p>Bộ cài đặt tạo shortcut và thư mục dữ liệu mặc định, phù hợp đa số người dùng. Bản không cần cài đặt là một tệp EXE chạy trực tiếp, tiện khi dùng máy khác hoặc chạy từ USB; cả hai là cùng một phiên bản.</p>
+      </details>
+      <details>
+        <summary>Tải trên điện thoại rồi chuyển sang máy tính được không?</summary>
+        <p>Được. Tệp tải về điện thoại vẫn chuyển sang máy tính Windows được, nhưng ứng dụng chỉ chạy trên Windows 10/11 và hiện đã kiểm trên bản 64-bit; chưa có bản cho điện thoại.</p>
+      </details>
+      <details>
+        <summary>Dữ liệu hoá đơn được lưu ở đâu?</summary>
+        <p>Dữ liệu hoá đơn, hàng hoá, sao kê và công nợ được lưu trên chính máy tính của bạn. Phiên đăng nhập được mã hoá theo tài khoản Windows; ứng dụng không đưa dữ liệu kế toán lên máy chủ của CNTaxTools.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--tight">
+  <div class="wrap">
+    <div class="final">
+      <span class="pill pill--dark"><span class="pill__dot"></span> Bản đang cung cấp: <span data-dl-ver>v1.9.18</span></span>
+      <h2>Tải và mở thử trên máy của bạn</h2>
+      <p>Nếu cần hỗ trợ trong lúc cài, nhóm Zalo có người trả lời trực tiếp.</p>
+      <div class="cta-row">
+        <a class="btn btn--light btn--lg" href="https://github.com/Datkep92/HoaDonNhe/releases/download/v1.9.18/CN-Tax-Tools-Setup-v1.9.18.exe" data-dl data-dl-kind="setup">
+          <svg aria-hidden="true"><use href="#i-dl"/></svg> Tải bộ cài đặt
+        </a>
+        <a class="btn btn--onDark btn--lg" href="https://zalo.me/g/hdcocpslx09xwpfnh5xz" target="_blank" rel="noopener">
+          <svg aria-hidden="true"><use href="#i-msg"/></svg> Nhóm Zalo hỗ trợ
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
 </main>
-<noscript><p><a href="https://github.com/Datkep92/HoaDonNhe/releases/download/v1.9.18/CN-Tax-Tools-v1.9.18.exe">Tải CNTaxTools v1.9.18</a></p></noscript>
+
+<footer class="dl-foot">
+  <div class="wrap dl-foot__in">
+    <span>© 2026 <b>CNTaxTools</b> — công cụ hỗ trợ kế toán trên Windows.</span>
+    <nav aria-label="Liên kết chân trang">
+      <a href="../">Trang chủ</a>
+      <a href="../huong-dan/">Hướng dẫn</a>
+      <a href="../dieu-khoan/">Điều khoản</a>
+      <a href="../lien-he/">Liên hệ</a>
+      <a href="https://github.com/Datkep92/HoaDonNhe/releases/latest" target="_blank" rel="noopener">Ghi chú phiên bản</a>
+    </nav>
+  </div>
+</footer>
+
+<!-- Biểu tượng dùng lại từ trang chủ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="i-dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
+<symbol id="i-msg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.3 2 2 5.9 2 10.7c0 2.8 1.4 5.2 3.7 6.8-.1 1.2-.7 2.9-1.6 4.1 1.8-.2 3.9-1 5.2-2 0 .1.1.1.2.1h.3A8.6 8.6 0 0 0 12 20c5.7 0 10-3.9 10-8.7S17.7 2 12 2zm5 11.9c-.2.6-1 1.1-1.7 1.2-.5.1-1 .2-1.6-.1s-.9-.7-1.4-1.1c-.5-.4-1-.7-1.5-1.1-.6-.5-1.1-1.1-1.2-1.7-.1-.6.1-1.2.6-1.6.4-.3.9-.4 1.3-.2l.6.6c.2.2.4.3.5.5.1.3 0 .5-.1.7l-.3.4c-.1.1-.2.3 0 .5.2.3.4.5.7.8.3.3.5.4.8.6.2.1.4.1.5 0l.4-.4c.2-.2.4-.2.7-.1.2.1.4.2.6.4.2.3.1.7 0 1z"/></symbol>
+</svg>
+
 <script src="../assets/js/latest-download.js?v=20261202-v1918g"></script>
 <script>
 (function () {
   'use strict';
+
+  /* Link giới thiệu: giữ mã nhân viên vào link tải để ghi nhận người giới thiệu.
+     Trang này người dùng tự bấm, nên không tự động tải. */
+  var STAFF_RE = /^NV-[A-Z0-9]{3,24}$/;
   var params = new URLSearchParams(window.location.search);
+  var staffUrl = null;
+
   if (params.has('staff')) {
     var staff = params.get('staff') || '';
-    var staffStatus = document.getElementById('status');
-    var staffManual = document.getElementById('manual');
-    if (params.getAll('staff').length !== 1 || !/^NV-[A-Z0-9]{3,24}$/.test(staff)) {
-      staffManual.removeAttribute('href');
-      staffManual.textContent = 'Mã nhân viên không hợp lệ';
-      staffStatus.textContent = 'Vui lòng kiểm tra lại link giới thiệu.';
-      return;
+    if (params.getAll('staff').length === 1 && STAFF_RE.test(staff)) {
+      staffUrl = 'https://cntax-staff-referrals.linhnhaxac10.workers.dev/v1/download?staff=' +
+        encodeURIComponent(staff) + '&kind=';
+    } else {
+      var notice = document.createElement('p');
+      notice.className = 'dl-fine';
+      notice.style.margin = '0 auto ' + '24px';
+      notice.innerHTML = '<b>Link giới thiệu không hợp lệ.</b> Hãy mở lại link do admin gửi, hoặc tải trực tiếp bằng nút bên trên.';
+      document.getElementById('tai').insertBefore(notice, document.getElementById('tai').firstChild);
     }
-    var staffUrl = 'https://cntax-staff-referrals.linhnhaxac10.workers.dev/v1/download?staff=' + encodeURIComponent(staff) + '&kind=exe';
-    staffManual.href = staffUrl;
-    staffManual.textContent = 'Tải CNTaxTools (bấm nếu chưa tự động)';
-    staffStatus.textContent = 'Đang tải CNTaxTools…';
-    var staffLink = document.createElement('a');
-    staffLink.href = staffUrl;
-    staffLink.rel = 'noopener noreferrer';
-    staffLink.style.display = 'none';
-    document.body.appendChild(staffLink);
-    staffLink.click();
-    staffLink.parentNode.removeChild(staffLink);
-    return;
   }
+
+  /* latest-download.js gắn link mới nhất cho mọi [data-dl] mỗi khi API trả lời,
+     nên phải gắn lại mã giới thiệu sau đó, không chỉ một lần lúc mở trang. */
+  function bindStaff() {
+    if (!staffUrl) return;
+    var links = document.querySelectorAll('[data-dl]');
+    for (var i = 0; i < links.length; i += 1) {
+      var kind = links[i].getAttribute('data-dl-kind') === 'setup' ? 'setup' : 'exe';
+      links[i].setAttribute('href', staffUrl + kind);
+    }
+  }
+  bindStaff();
+
   var ready = window.CNTaxLatestDownload && window.CNTaxLatestDownload.ready;
   if (!ready) return;
-  var statusEl = document.getElementById('status');
-  var manual = document.getElementById('manual');
   ready.then(function (info) {
-    var url = info.portableUrl;
-    var name = info.portableName;
-    manual.href = url;
-    manual.textContent = 'Tải ' + name + ' (bấm nếu chưa tự động)';
-    statusEl.textContent = 'Đã bắt đầu tải ' + name + '.';
-    var a = document.createElement('a');
-    a.href = url;
-    a.setAttribute('download', name);
-    a.rel = 'noopener noreferrer';
-    a.style.display = 'none';
-    document.body.appendChild(a);
-    a.click();
-    a.parentNode.removeChild(a);
+    bindStaff();
+    if (!info || !info.portableName) return;
+    var files = document.querySelectorAll('.dl-choice__file');
+    for (var j = 0; j < files.length; j += 1) files[j].textContent = info.portableName;
   });
 })();
 </script>

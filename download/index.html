@@ -12,7 +12,7 @@
 <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
 <link rel="apple-touch-icon" href="../assets/img/app-icon.png">
 <link rel="stylesheet" href="../assets/css/style.css?v=20261206-ui3">
-<link rel="stylesheet" href="../assets/css/download.css?v=20261206-ui3">
+<link rel="stylesheet" href="../assets/css/download.css?v=20261206-ui4">
 </head>
 <body>
 <a class="skip" href="#tai">Bỏ qua tới phần tải</a>
@@ -38,46 +38,38 @@
 
 <main id="tai">
 
-<section class="hero dl-hero">
-  <div class="dl-sweep" aria-hidden="true"></div>
-  <div class="wrap">
-    <span class="pill pill--dark"><span class="pill__dot"></span> Windows 10 / 11 · đã kiểm trên 64-bit</span>
-    <h1>Làm kế toán bớt vất vả hơn</h1>
-    <p class="lead">
-      CNTaxTools gom những việc lặp đi lặp lại mỗi kỳ — đăng nhập từng mã số thuế, tải hoá đơn, xuất
-      bảng kê, in chứng từ, đối chiếu sao kê — về một chỗ. Bạn tải tệp, mở là dùng, không phải cài
-      thêm môi trường nào khác.
-    </p>
+<section class="dlh">
+  <div class="dlh__glow" aria-hidden="true"></div>
+  <div class="wrap dlh__in">
+    <div class="dlh__text">
+      <span class="dlh__pill"><span class="pill__dot"></span> Windows 10 / 11 · đã kiểm trên 64-bit</span>
+      <h1>Làm kế toán bớt vất vả hơn</h1>
+      <p class="dlh__lead">
+        Gom những việc lặp lại mỗi kỳ — đăng nhập từng mã số thuế, tải hoá đơn, xuất bảng kê,
+        in chứng từ, đối chiếu sao kê — về một chỗ. Tải tệp, mở là dùng.
+      </p>
 
-    <div class="cta-row cta-row--hero">
-      <a class="btn btn--light btn--lg" href="https://github.com/Datkep92/HoaDonNhe/releases/download/v1.9.18/CN-Tax-Tools-Setup-v1.9.18.exe" data-dl data-dl-kind="setup">
-        <svg aria-hidden="true"><use href="#i-dl"/></svg> Tải bộ cài đặt
-      </a>
-      <a class="btn btn--onDark btn--lg" href="https://zalo.me/g/hdcocpslx09xwpfnh5xz" target="_blank" rel="noopener">
-        <svg aria-hidden="true"><use href="#i-msg"/></svg> Nhóm Zalo hỗ trợ
-      </a>
+      <div class="dlh__cta">
+        <a class="btn btn--primary btn--lg" href="https://github.com/Datkep92/HoaDonNhe/releases/download/v1.9.18/CN-Tax-Tools-Setup-v1.9.18.exe" data-dl data-dl-kind="setup">
+          <svg aria-hidden="true"><use href="#i-dl"/></svg> Tải bộ cài đặt
+        </a>
+        <a class="dlh__alt" href="https://github.com/Datkep92/HoaDonNhe/releases/download/v1.9.18/CN-Tax-Tools-v1.9.18.exe" data-dl>
+          <svg aria-hidden="true"><use href="#i-dl"/></svg> Hoặc bản không cần cài đặt
+        </a>
+      </div>
+      <span class="dlh__file" data-install-filename>CN-Tax-Tools-v1.9.18.exe</span>
+
+      <ul class="dlh__meta">
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg> Miễn phí khi chỉ dùng vài MST</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg> Dữ liệu lưu trên máy bạn</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg> Bản đang cung cấp: <span data-dl-ver>v1.9.18</span></li>
+      </ul>
     </div>
 
-    <div class="dl-choices">
-      <a class="dl-choice" href="https://github.com/Datkep92/HoaDonNhe/releases/download/v1.9.18/CN-Tax-Tools-v1.9.18.exe" data-dl>
-        <span class="dl-choice__ic" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        </span>
-        <span>
-          <b>Hoặc bản không cần cài đặt</b>
-          <span>Tải một tệp EXE chạy trực tiếp, không tạo shortcut hay mục trong Windows; tiện khi dùng máy khác hoặc chạy từ USB.</span>
-          <span class="dl-choice__file" data-install-filename>CN-Tax-Tools-v1.9.18.exe</span>
-        </span>
-      </a>
-    </div>
-
-    <ul class="hero-meta">
-      <li><svg aria-hidden="true"><use href="#i-check"/></svg> Miễn phí khi chỉ dùng vài MST</li>
-      <li><svg aria-hidden="true"><use href="#i-check"/></svg> Dữ liệu lưu trên máy bạn</li>
-      <li><svg aria-hidden="true"><use href="#i-check"/></svg> Bản đang cung cấp: <span data-dl-ver>v1.9.18</span></li>
-    </ul>
-
-    <p class="install-shortcut"><a href="#khac-biet">Xem những việc ứng dụng làm thay bạn →</a></p>
+    <figure class="dlh__shot">
+      <img src="../assets/img/demo/tong-quan.png" width="1440" height="900" fetchpriority="high" decoding="async" alt="Giao diện Tổng quan CNTaxTools: danh sách mã số thuế bên trái, doanh thu mua vào bán ra và dòng tiền ở giữa">
+      <figcaption>Ảnh giao diện thật, chụp với dữ liệu thử nghiệm.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -101,10 +93,6 @@
           <span class="feat__x" aria-hidden="true"></span>
         </summary>
         <div class="feat__body">
-          <figure>
-            <img src="../assets/img/demo/tong-quan.png" alt="Giao diện Tổng quan CNTaxTools với danh sách nhiều mã số thuế bên trái" loading="lazy" decoding="async">
-            <figcaption>Danh sách MST bên trái, số liệu của MST đang chọn ở giữa. Ảnh chụp với dữ liệu thử nghiệm.</figcaption>
-          </figure>
           <ul>
             <li>Mỗi MST giữ phiên và dữ liệu riêng, chuyển qua lại bằng một cú bấm.</li>
             <li>Thêm MST với lựa chọn cổng Hoá đơn điện tử hoặc Dịch vụ công.</li>

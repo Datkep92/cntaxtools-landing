@@ -67,6 +67,64 @@
   word-break: break-all;
 }
 
+/* Gói dùng: miễn phí và trả phí nhẹ */
+.dl-plans {
+  display: grid; gap: var(--s-4);
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  max-width: 820px; margin-inline: auto;
+}
+.dl-plans > * { min-width: 0; }
+.dl-plan {
+  display: flex; flex-direction: column; gap: var(--s-2);
+  padding: var(--s-5);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-2);
+}
+.dl-plan--free { background: var(--brand-soft); border-color: var(--brand-line); }
+.dl-plan__tag {
+  display: inline-flex; align-items: center; gap: var(--s-2);
+  align-self: flex-start;
+  padding: 2px var(--s-2); border-radius: var(--r-pill);
+  font-size: var(--fs-1); font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--brand-ink); background: var(--paper); border: 1px solid var(--brand-line);
+}
+.dl-plan--free .dl-plan__tag { background: var(--brand); border-color: var(--brand); color: #fff; }
+.dl-plan h3 { margin: 0; font-size: var(--fs-4); }
+.dl-plan p { font-size: var(--fs-2); color: var(--ink-2); line-height: 1.65; }
+.dl-plan ul { display: grid; gap: var(--s-2); padding-left: var(--s-5); list-style: disc; }
+.dl-plan li { font-size: var(--fs-2); color: var(--ink-2); }
+.dl-plan li::marker { color: var(--brand-line); }
+.dl-plan .btn { margin-top: auto; }
+
+/* Ba bước cài, bản thu gọn: một thẻ, ba dòng */
+.dl-flow {
+  display: grid; gap: var(--s-3);
+  max-width: 820px; margin-inline: auto;
+  padding: var(--s-5);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-2);
+}
+.dl-flow > li {
+  display: grid; grid-template-columns: auto 1fr; gap: var(--s-3);
+  align-items: start;
+  font-size: var(--fs-2); color: var(--ink-2); line-height: 1.6;
+}
+.dl-flow b { display: block; color: var(--ink); font-size: var(--fs-3); }
+.dl-flow__n {
+  display: grid; place-items: center;
+  width: 26px; height: 26px; border-radius: var(--r-1);
+  background: var(--brand-soft); border: 1px solid var(--brand-line);
+  color: var(--brand-ink); font-weight: 700; font-size: var(--fs-2);
+}
+.dl-flow__foot {
+  margin-top: var(--s-2); padding-top: var(--s-3);
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-2); color: var(--muted);
+}
+.dl-flow__foot a { color: var(--brand-ink); font-weight: 650; }
+
 /* Ba bước cài */
 .dl-steps {
   display: grid; gap: var(--s-4);

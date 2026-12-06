@@ -332,22 +332,6 @@ code, .inst-code, .dlm-code {
 .hdr-zalo { display: none; flex: none; min-height: 44px; padding: 0 var(--s-4); font-size: var(--fs-2); }
 .hdr-zalo svg { width: 17px; height: 17px; }
 .hdr-cta { display: none; flex: none; min-height: 44px; padding: 0 var(--s-4); font-size: var(--fs-2); }
-.hdr-chat {
-  display: inline-flex; flex: none; align-items: center; justify-content: center;
-  gap: var(--s-2);
-  min-height: 44px; padding: 0 var(--s-4); border-radius: var(--r-1);
-  font-size: var(--fs-2); font-weight: 650; color: var(--muted);
-  background: transparent; border: 1px solid var(--line-2);
-  transition: background-color var(--t-tap) ease, border-color var(--t-tap) ease,
-              color var(--t-tap) ease;
-}
-.hdr-chat svg { width: 17px; height: 17px; flex: none; }
-.hdr-chat:hover { background: var(--brand-soft); border-color: var(--brand); color: var(--brand-ink); }
-@media (max-width: 1279px) {
-  /* Bốn nút đứng cạnh nhau thành một cụm bên phải; chỉ nút tải là tô đậm. */
-  .hdr-chat { margin-left: auto; width: 44px; padding: 0; gap: 0; }
-  .hdr-chat .hdr-cta-t { display: none; }
-}
 
 .burger {
   margin-left: auto; flex: none; position: relative; z-index: 51;
@@ -403,7 +387,7 @@ code, .inst-code, .dlm-code {
   .hdr-feature-row { display: none; }
   .nav .nav-feature-only { display: block; }
   .hdr-cta, .hdr-zalo { display: inline-flex; }
-  .hdr-zalo { margin-left: 0; width: 44px; padding: 0; justify-content: center; }
+  .hdr-zalo { margin-left: auto; width: 44px; padding: 0; justify-content: center; }
   .hdr-zalo .hdr-cta-t { display: none; }
   .hdr-cta { margin-left: 0; width: 44px; padding: 0; }
   .hdr-cta .hdr-cta-t { display: none; }

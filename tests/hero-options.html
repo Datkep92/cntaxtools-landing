@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="vi-VN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Chọn hướng cho khối mở đầu — CNTaxTools</title>
+<style>
+  :root{
+    --ink:#0d2129; --ink2:#3a5158; --muted:#5f7378; --line:#e2e6e3;
+    --paper:#f7f8f4; --card:#fff; --brand:#0b6f63; --stage:#07191d;
+    --mono:ui-monospace,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; padding:28px 16px 64px; background:var(--paper); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased; line-height:1.6;
+  }
+  .wrap{max-width:860px;margin:0 auto}
+  header.intro{margin-bottom:24px}
+  .kicker{font:600 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--brand)}
+  h1{font-size:clamp(1.5rem,5vw,2.1rem);line-height:1.15;letter-spacing:-.02em;margin:10px 0 10px}
+  .intro p{margin:0;color:var(--ink2);font-size:.95rem}
+  .ask{margin-top:14px;padding:12px 14px;border-radius:12px;background:#eef5f2;border:1px solid #cfe2dc;font-size:.9rem;color:#17514a}
+
+  article.opt{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:0 0 22px;box-shadow:0 1px 2px rgba(10,30,30,.04)}
+  .opt .head{display:flex;align-items:baseline;gap:10px;padding:16px 16px 0}
+  .opt .tag{font:700 12px/1 var(--mono);color:#fff;background:var(--brand);border-radius:6px;padding:5px 8px}
+  .opt h2{font-size:1.05rem;margin:0;letter-spacing:-.01em}
+  .opt .sim{display:block;width:100%;height:auto;background:#08191d}
+  .opt .sim img{display:block;width:100%;height:auto}
+  .opt dl{margin:0;padding:14px 16px 18px;display:grid;gap:8px}
+  .opt dt{font:600 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .opt dd{margin:2px 0 0;font-size:.9rem;color:var(--ink2)}
+  .good{color:#0a6b4f}
+  .bad{color:#a03d2e}
+  footer.note{margin-top:8px;font-size:.85rem;color:var(--muted)}
+  @media (min-width:720px){
+    .opt dl{grid-template-columns:1fr 1fr;gap:10px 24px;padding:18px 20px 22px}
+    .opt .head{padding:18px 20px 0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="intro">
+    <span class="kicker">Trang xem trước nội bộ · không vào sitemap</span>
+    <h1>Bốn hướng cho khối mở đầu — anh/chị chọn một</h1>
+    <p>Hình dưới đây là bản mô phỏng tĩnh để so hình khối và bố cục trước khi tôi dựng cảnh thật. Cả bốn đều dùng chung khung chữ mới, nên chỉ khác phần hình bên phải.</p>
+    <div class="ask">Trả lời cho tôi một chữ: <b>A</b>, <b>B</b>, <b>C</b> hoặc <b>D</b>. Chọn xong tôi mới dựng, làm xong sẽ chụp ảnh thật gửi lại trước khi ráp vào trang.</div>
+  </header>
+
+  <!-- A -->
+  <article class="opt">
+    <div class="head"><span class="tag">A</span><h2>Ngăn hồ sơ — hoá đơn tự trượt vào ngăn</h2></div>
+    <svg class="sim" viewBox="0 0 800 500" role="img" aria-label="Mô phỏng: các tờ hoá đơn trượt vào hai ngăn hồ sơ nhìn từ trên xuống">
+      <defs>
+        <linearGradient id="aBg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#0d2c33"/><stop offset="1" stop-color="#051418"/>
+        </linearGradient>
+        <linearGradient id="aPaper" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfeae7"/>
+        </linearGradient>
+        <linearGradient id="aTray" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1d4a52"/><stop offset="1" stop-color="#0d2a30"/>
+        </linearGradient>
+      </defs>
+      <rect width="800" height="500" fill="url(#aBg)"/>
+      <ellipse cx="400" cy="470" rx="330" ry="60" fill="#0a2228" opacity=".8"/>
+      <!-- hai ngăn -->
+      <g transform="translate(470 230)">
+        <path d="M0 60 L210 10 L410 60 L200 118 Z" fill="url(#aTray)" stroke="#2a666f" stroke-width="2"/>
+        <path d="M0 60 L200 118 L200 150 L0 92 Z" fill="#0b252b" stroke="#2a666f" stroke-width="2"/>
+        <path d="M200 118 L410 60 L410 92 L200 150 Z" fill="#12333a" stroke="#2a666f" stroke-width="2"/>
+        <path d="M20 62 L200 16 L380 62" fill="none" stroke="#3f8d95" stroke-width="2" opacity=".6"/>
+      </g>
+      <g transform="translate(470 320) scale(.82)">
+        <path d="M0 60 L210 10 L410 60 L200 118 Z" fill="url(#aTray)" stroke="#2a666f" stroke-width="2" opacity=".85"/>
+        <path d="M0 60 L200 118 L200 150 L0 92 Z" fill="#0a2027" stroke="#2a666f" stroke-width="2" opacity=".85"/>
+        <path d="M200 118 L410 60 L410 92 L200 150 Z" fill="#102e34" stroke="#2a666f" stroke-width="2" opacity=".85"/>
+      </g>
+      <!-- tờ đang bay -->
+      <g transform="translate(250 150) rotate(-16)">
+        <rect x="0" y="0" width="120" height="164" rx="3" fill="url(#aPaper)" stroke="#c9dcd8"/>
+        <rect x="0" y="0" width="120" height="24" fill="#0b6f63"/>
+        <rect x="10" y="34" width="72" height="5" fill="#cfdedb"/><rect x="10" y="48" width="52" height="5" fill="#dde8e5"/>
+        <rect x="10" y="62" width="86" height="5" fill="#dde8e5"/><rect x="10" y="76" width="60" height="5" fill="#dde8e5"/>
+        <rect x="10" y="104" width="100" height="34" fill="none" stroke="#d5e2df"/>
+      </g>
+      <!-- chồng tờ chờ -->
+      <g transform="translate(120 300)">
+        <rect x="14" y="26" width="120" height="164" rx="3" fill="#cfe0dc" opacity=".5"/>
+        <rect x="8" y="18" width="120" height="164" rx="3" fill="#dbe9e6" opacity=".7"/>
+        <rect x="2" y="10" width="120" height="164" rx="3" fill="url(#aPaper)" stroke="#c9dcd8"/>
+        <rect x="2" y="10" width="120" height="24" fill="#0b6f63"/>
+      </g>
+      <g stroke="#3f8d95" stroke-width="2" stroke-dasharray="6 8" fill="none" opacity=".55">
+        <path d="M250 250 C 330 300, 420 300, 520 268"/>
+      </g>
+    </svg>
+    <dl>
+      <div><dt>Trông thế nào</dt><dd>Hai ngăn hồ sơ nhìn chéo từ trên, tờ hoá đơn bay từ chồng bên trái sang ngăn theo từng mã số thuế.</dd></div>
+      <div><dt>Tương tác</dt><dd>Rê chuột đổi góc nhìn, cuộn thì cảnh nhỏ lại và lùi lên, chạm trên điện thoại thì tự xoay.</dd></div>
+      <div><dt>Điểm mạnh</dt><dd class="good">Đúng việc sản phẩm làm nhất; hiểu ngay "hoá đơn được xếp ngăn nắp".</dd></div>
+      <div><dt>Điểm yếu</dt><dd class="bad">Tờ giấy dễ ra tấm phẳng, dễ bị cháy trắng. Bản vừa rồi hỏng đúng chỗ này — muốn đẹp phải làm giấy dày, mép gấp, ánh sáng dịu.</dd></div>
+    </dl>
+  </article>
+
+  <!-- B -->
+  <article class="opt">
+    <div class="head"><span class="tag">B</span><h2>Tường dữ liệu — thẻ hoá đơn tự xếp cột</h2></div>
+    <svg class="sim" viewBox="0 0 800 500" role="img" aria-label="Mô phỏng: lưới thẻ hoá đơn có độ dày, xếp dần thành các cột theo mã số thuế">
+      <defs>
+        <linearGradient id="bBg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#0b262c"/><stop offset="1" stop-color="#041216"/>
+        </linearGradient>
+        <linearGradient id="bCard" x1="0" y1="0" x2=".6" y2="1">
+          <stop offset="0" stop-color="#fbfefc"/><stop offset="1" stop-color="#d7e6e2"/>
+        </linearGradient>
+        <linearGradient id="bCardDim" x1="0" y1="0" x2=".6" y2="1">
+          <stop offset="0" stop-color="#21555c"/><stop offset="1" stop-color="#123239"/>
+        </linearGradient>
+      </defs>
+      <rect width="800" height="500" fill="url(#bBg)"/>
+      <g opacity=".35" stroke="#2f757c" stroke-width="1">
+        <path d="M0 120H800M0 240H800M0 360H800M160 0V500M320 0V500M480 0V500M640 0V500"/>
+      </g>
+      <!-- lưới thẻ: vài thẻ đã vào cột, vài thẻ còn lệch -->
+      <g id="bGrid">
+        <g transform="translate(96 96) rotate(-6)">
+          <rect width="104" height="132" rx="6" fill="url(#bCardDim)"/><rect width="104" height="18" rx="6" fill="#2f8b8a"/>
+        </g>
+        <g transform="translate(224 104) rotate(4)">
+          <rect width="104" height="132" rx="6" fill="url(#bCard)"/><rect width="104" height="18" rx="6" fill="#0b6f63"/>
+          <rect x="10" y="30" width="62" height="5" fill="#c8dbd7"/><rect x="10" y="42" width="44" height="5" fill="#d7e4e1"/>
+          <rect x="10" y="60" width="80" height="5" fill="#d7e4e1"/><rect x="10" y="72" width="52" height="5" fill="#d7e4e1"/>
+        </g>
+        <g transform="translate(352 92) rotate(-2)">
+          <rect width="104" height="132" rx="6" fill="url(#bCard)"/><rect width="104" height="18" rx="6" fill="#0b6f63"/>
+          <rect x="10" y="30" width="70" height="5" fill="#c8dbd7"/><rect x="10" y="42" width="50" height="5" fill="#d7e4e1"/>
+          <rect x="10" y="60" width="84" height="5" fill="#d7e4e1"/><rect x="10" y="72" width="60" height="5" fill="#d7e4e1"/>
+        </g>
+        <g transform="translate(480 100) rotate(5)" opacity=".55">
+          <rect width="104" height="132" rx="6" fill="url(#bCardDim)"/>
+        </g>
+        <g transform="translate(150 250) rotate(3)">
+          <rect width="104" height="132" rx="6" fill="url(#bCard)"/><rect width="104" height="18" rx="6" fill="#0b6f63"/>
+          <rect x="10" y="30" width="58" height="5" fill="#c8dbd7"/><rect x="10" y="46" width="82" height="5" fill="#d7e4e1"/>
+          <rect x="10" y="58" width="46" height="5" fill="#d7e4e1"/>
+        </g>
+        <g transform="translate(280 258) rotate(-4)">
+          <rect width="104" height="132" rx="6" fill="url(#bCard)"/><rect width="104" height="18" rx="6" fill="#0b6f63"/>
+          <rect x="10" y="30" width="66" height="5" fill="#c8dbd7"/><rect x="10" y="46" width="48" height="5" fill="#d7e4e1"/>
+          <rect x="10" y="58" width="76" height="5" fill="#d7e4e1"/>
+        </g>
+        <g transform="translate(408 246) rotate(6)" opacity=".5">
+          <rect width="104" height="132" rx="6" fill="url(#bCardDim)"/>
+        </g>
+        <g transform="translate(536 258) rotate(-3)" opacity=".45">
+          <rect width="104" height="132" rx="6" fill="url(#bCardDim)"/>
+        </g>
+      </g>
+      <!-- cột đích -->
+      <g transform="translate(600 120)">
+        <rect x="0" y="0" width="140" height="330" rx="10" fill="#0e2c32" stroke="#2f757c"/>
+        <rect x="8" y="12" width="124" height="8" rx="4" fill="#2f8b8a"/>
+        <rect x="8" y="34" width="124" height="72" rx="6" fill="#12333a"/>
+        <rect x="8" y="114" width="124" height="72" rx="6" fill="#12333a"/>
+        <rect x="8" y="194" width="124" height="72" rx="6" fill="#12333a"/>
+      </g>
+      <rect x="0" y="0" width="800" height="500" fill="none" stroke="#0b1f24" stroke-width="0"/>
+    </svg>
+    <dl>
+      <div><dt>Trông thế nào</dt><dd>Một tường thẻ hoá đơn xếp lệch nhau, thẻ tự bay vào cột của từng mã số thuế; cột sáng lên khi nhận thẻ.</dd></div>
+      <div><dt>Tương tác</dt><dd>Rê chuột nghiêng nhẹ cả tường, cuộn thì lưới trôi lên; chạm thì một thẻ lật mặt sau.</dd></div>
+      <div><dt>Điểm mạnh</dt><dd class="good">Đọc ra "dữ liệu được sắp xếp" rất nhanh, ít rủi ro xấu: thẻ có độ dày, ánh sáng dễ kiểm, nhìn gọn trên điện thoại.</dd></div>
+      <div><dt>Điểm yếu</dt><dd class="bad">Giống bảng số liệu hơn là giấy tờ; kém "cảm giác hoá đơn thật".</dd></div>
+    </dl>
+  </article>
+
+  <!-- C -->
+  <article class="opt">
+    <div class="head"><span class="tag">C</span><h2>Một tờ hoá đơn lớn, xoay chậm</h2></div>
+    <svg class="sim" viewBox="0 0 800 500" role="img" aria-label="Mô phỏng: một tờ hoá đơn lớn nổi giữa nền tối, có bóng đổ và con dấu đỏ">
+      <defs>
+        <linearGradient id="cBg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#0d2e35"/><stop offset="1" stop-color="#041317"/>
+        </linearGradient>
+        <radialGradient id="cGlow" cx=".5" cy=".45" r=".6">
+          <stop offset="0" stop-color="#37e8c8" stop-opacity=".22"/><stop offset="1" stop-color="#37e8c8" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="cPaper" x1="0" y1="0" x2=".4" y2="1">
+          <stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#f1f7f5"/><stop offset="1" stop-color="#dbe8e4"/>
+        </linearGradient>
+      </defs>
+      <rect width="800" height="500" fill="url(#cBg)"/>
+      <rect width="800" height="500" fill="url(#cGlow)"/>
+      <ellipse cx="400" cy="452" rx="190" ry="26" fill="#03100f" opacity=".65"/>
+      <g transform="translate(400 250) rotate(-7)">
+        <rect x="-150" y="-196" width="300" height="392" rx="6" fill="url(#cPaper)" stroke="#cbdcd7" stroke-width="1.5"/>
+        <rect x="-150" y="-196" width="300" height="56" rx="6" fill="#0b6f63"/>
+        <rect x="-130" y="-176" width="120" height="9" rx="4" fill="#ffffff" opacity=".9"/>
+        <rect x="-130" y="-158" width="80" height="7" rx="3" fill="#ffffff" opacity=".5"/>
+        <g fill="#cfdcd9">
+          <rect x="-130" y="-112" width="180" height="7" rx="3"/><rect x="-130" y="-92" width="210" height="7" rx="3"/>
+          <rect x="-130" y="-72" width="150" height="7" rx="3"/><rect x="-130" y="-52" width="200" height="7" rx="3"/>
+          <rect x="-130" y="-32" width="120" height="7" rx="3"/>
+        </g>
+        <rect x="-130" y="10" width="260" height="86" rx="4" fill="none" stroke="#d3e0dd" stroke-width="2"/>
+        <rect x="-130" y="10" width="260" height="16" fill="#e6efec"/>
+        <g fill="#dbe8e4"><rect x="-118" y="40" width="90" height="6" rx="3"/><rect x="-118" y="56" width="60" height="6" rx="3"/>
+          <rect x="20" y="40" width="70" height="6" rx="3"/><rect x="20" y="56" width="50" height="6" rx="3"/></g>
+        <g transform="translate(86 168) rotate(-11)" opacity=".55">
+          <circle r="44" fill="none" stroke="#b23a2e" stroke-width="3"/>
+          <circle r="30" fill="none" stroke="#b23a2e" stroke-width="2"/>
+          <rect x="-24" y="-3" width="48" height="6" fill="#b23a2e"/>
+        </g>
+      </g>
+    </svg>
+    <dl>
+      <div><dt>Trông thế nào</dt><dd>Đúng một tờ hoá đơn cỡ lớn, dày như giấy thật, tự xoay rất chậm; ánh sáng lướt qua mặt giấy và con dấu đỏ.</dd></div>
+      <div><dt>Tương tác</dt><dd>Rê chuột nghiêng tờ giấy, cuộn thì tờ giấy nhỏ lại và lùi lên; chạm thì tờ giấy dừng lại đúng hướng nhìn.</dd></div>
+      <div><dt>Điểm mạnh</dt><dd class="good">Đơn giản nhất nên khó xấu; một vật thể rõ ràng, đọc ra ngay "hoá đơn".</dd></div>
+      <div><dt>Điểm yếu</dt><dd class="bad">Chỉ kể được một ý; không thể hiện "nhiều mã số thuế".</dd></div>
+    </dl>
+  </article>
+
+  <!-- D -->
+  <article class="opt">
+    <div class="head"><span class="tag">D</span><h2>Không 3D — nền động nhẹ + ảnh giao diện thật</h2></div>
+    <div class="sim"><img src="../assets/img/demo/tong-quan.png" alt="Ảnh giao diện Tổng quan CNTaxTools đặt trên nền tối"></div>
+    <dl>
+      <div><dt>Trông thế nào</dt><dd>Nền tối có hai quầng sáng trôi rất chậm và một vệt sáng chạy theo con trỏ; hình chính là ảnh giao diện thật, khung mảnh, đổ bóng.</dd></div>
+      <div><dt>Tương tác</dt><dd>Ảnh nghiêng nhẹ theo con trỏ, nâng lên khi rê; trên điện thoại đứng yên, chỉ quầng sáng trôi.</dd></div>
+      <div><dt>Điểm mạnh</dt><dd class="good">Nhẹ nhất, mượt trên điện thoại, không bao giờ "xấu" vì không có vật thể nào để hỏng; tải trang nhanh nhất.</dd></div>
+      <div><dt>Điểm yếu</dt><dd class="bad">Không có cảnh 3D để gây choáng; phụ thuộc chất lượng ảnh chụp màn hình.</dd></div>
+    </dl>
+  </article>
+
+  <footer class="note">Cả bốn đều giữ: một hành động chính (tải bộ cài), chữ trên nền tối đủ tương phản, tắt chuyển động thì vẫn đẹp, và không làm chậm trang quá 400 KB cho phần nền.</footer>
+</div>
+</body>
+</html>

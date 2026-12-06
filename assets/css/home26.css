@@ -1,0 +1,626 @@
+/* ==========================================================================
+   CNTaxTools — lớp giao diện trang chủ 2026
+   Nạp SAU style.css và chỉ nạp ở trang chủ, nên không ảnh hưởng trang tải,
+   trang giới thiệu hay công cụ phân loại. Mọi luật đều bắt đầu bằng
+   body.nx26 để chắc chắn thắng style.css mà không phải sửa tệp dùng chung.
+
+   Hướng thẩm mỹ: "bàn kế toán lúc tối" — nền sâu, giấy trắng, teal làm màu
+   thương hiệu, một chấm đỏ con dấu dùng rất ít. Chữ tiêu đề là serif nghiêng
+   để có chất biên tập, phần còn lại là sans hệ thống.
+   ========================================================================== */
+
+/* ---------- 0. Token riêng của trang chủ ---------- */
+body.nx26 {
+  --nx-stage-0: #05161a;
+  --nx-stage-1: #0a232a;
+  --nx-stage-2: #0d2f34;
+  --nx-paper: #fbfbf9;
+  --nx-paper-2: #f1f3ee;
+  --nx-line: #dfe4de;
+  --nx-brass: #c8963f;
+  --nx-stamp: #b23a2e;
+  --nx-display: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --nx-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --nx-sec-y: clamp(56px, 7.5vw, 112px);
+  background: var(--nx-paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Nhịp dọc: khoảng giữa các khối lớn hơn hẳn khoảng trong khối */
+body.nx26 .sec { padding: var(--nx-sec-y) 0; }
+body.nx26 .sec--alt {
+  background: var(--nx-paper-2);
+  border-top: 1px solid var(--nx-line);
+  border-bottom: 1px solid var(--nx-line);
+}
+body.nx26 .sec--tight { padding-top: 0; }
+
+/* ---------- 1. Đầu khối: số thứ tự + đường kẻ, không lặp khuôn giữa trang ---------- */
+body.nx26 main { counter-reset: nxsec; }
+body.nx26 .sec { counter-increment: nxsec; }
+
+body.nx26 .sec-head { max-width: 46rem; margin-bottom: clamp(28px, 4vw, 48px); }
+body.nx26 .sec-head--center {
+  margin-left: auto; margin-right: auto; text-align: center;
+}
+body.nx26 .eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--brand); font-weight: 600;
+}
+body.nx26 .eyebrow::before {
+  content: counter(nxsec, decimal-leading-zero);
+  font-size: 11px; color: var(--muted-2); letter-spacing: .06em;
+}
+body.nx26 .eyebrow::after {
+  content: ""; width: 28px; height: 1px; background: currentColor; opacity: .45;
+}
+body.nx26 .sec-head--center .eyebrow::before { display: none; }
+
+body.nx26 .sec-head h2 {
+  font-family: var(--nx-display);
+  font-size: clamp(1.65rem, 3.1vw, 2.5rem);
+  line-height: 1.12; letter-spacing: -.022em;
+  margin: 12px 0 0; text-wrap: balance;
+}
+body.nx26 .sec-head p {
+  margin: 12px 0 0; font-size: 1.0625rem; line-height: 1.65;
+  color: var(--muted); max-width: 38rem;
+}
+body.nx26 .sec-head--center p { margin-left: auto; margin-right: auto; }
+
+/* ---------- 2. Hero: sân khấu tối + khung 3D ---------- */
+body.nx26 .hero {
+  position: relative;
+  padding: clamp(28px, 5vw, 64px) 0 clamp(36px, 6vw, 72px);
+  background: linear-gradient(168deg, var(--nx-stage-1) 0%, var(--nx-stage-0) 58%, #030f13 100%);
+  color: var(--on-dark);
+  overflow: hidden;
+  isolation: isolate;
+}
+body.nx26 .hero__stagebg {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+}
+body.nx26 .hero__stagebg::before,
+body.nx26 .hero__stagebg::after {
+  content: ""; position: absolute; border-radius: 50%; filter: blur(60px);
+}
+body.nx26 .hero__stagebg::before {
+  width: 46vw; height: 46vw; left: -8vw; top: -14vw;
+  background: radial-gradient(circle, rgba(55,232,200,.20), rgba(55,232,200,0) 68%);
+  animation: nxdrift 26s ease-in-out infinite alternate;
+}
+body.nx26 .hero__stagebg::after {
+  width: 38vw; height: 38vw; right: -6vw; bottom: -16vw;
+  background: radial-gradient(circle, rgba(255,184,119,.16), rgba(255,184,119,0) 70%);
+  animation: nxdrift 34s ease-in-out infinite alternate-reverse;
+}
+body.nx26 .hero__stagebg span {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(70% 60% at 50% 40%, #000 25%, transparent 78%);
+  -webkit-mask-image: radial-gradient(70% 60% at 50% 40%, #000 25%, transparent 78%);
+}
+@keyframes nxdrift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(3vw, 2vw, 0) scale(1.12); }
+}
+
+body.nx26 .hero__glow { display: none; }  /* thay bằng sân khấu ở trên */
+
+body.nx26 .hero__in {
+  position: relative; z-index: 1;
+  display: grid; gap: clamp(28px, 4vw, 48px);
+  align-items: center;
+}
+@media (min-width: 1024px) {
+  body.nx26 .hero__in { grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr); }
+}
+
+body.nx26 .hero__text { position: relative; z-index: 2; }
+
+body.nx26 .hero__pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 14px 6px 10px; border-radius: var(--r-pill);
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.14);
+  color: var(--on-dark-2);
+  font-size: 12px; letter-spacing: .02em;
+  backdrop-filter: blur(6px);
+}
+body.nx26 .hero__pill .pill__dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #45e8c9; box-shadow: 0 0 0 4px rgba(69,232,201,.16);
+  animation: nxpulse 2.6s ease-in-out infinite;
+}
+@keyframes nxpulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: .55; transform: scale(.82); }
+}
+
+body.nx26 .hero h1 {
+  margin: 20px 0 0;
+  font-family: var(--nx-display);
+  font-size: clamp(2.15rem, 5.4vw, 4.1rem);
+  line-height: 1.03;
+  letter-spacing: -.035em;
+  color: #fff;
+  text-wrap: balance;
+}
+body.nx26 .hero h1 em {
+  display: inline-block;
+  font-family: var(--nx-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -.018em;
+  color: #6ff0d6;
+}
+body.nx26 .hero h1 .h1sub {
+  display: block;
+  margin-top: 10px;
+  font-size: clamp(.95rem, 1.6vw, 1.15rem);
+  font-family: var(--nx-display);
+  font-weight: 500; letter-spacing: 0;
+  line-height: 1.5;
+  color: var(--on-dark-2);
+}
+
+body.nx26 .hero__lead {
+  margin: 20px 0 0; max-width: 34rem;
+  font-size: clamp(1rem, 1.25vw, 1.0625rem);
+  line-height: 1.7; color: #d5e3e2;
+}
+
+body.nx26 .hero__cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4); margin-top: var(--s-6); }
+body.nx26 .hero__cta .btn--lg { min-height: 52px; padding-inline: 24px; }
+body.nx26 .hero__cta .btn--primary {
+  background: #fff; color: #062a26;
+  box-shadow: 0 12px 28px -14px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.6) inset;
+}
+body.nx26 .hero__cta .btn--primary:hover { background: #eafff9; transform: translateY(-2px); }
+body.nx26 .hero__alt {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 44px; color: #cfe6e2; font-size: .9375rem;
+  border-bottom: 1px solid rgba(255,255,255,.24);
+  padding-bottom: 2px;
+  transition: color var(--t-tap) var(--ease-out), border-color var(--t-tap) var(--ease-out);
+}
+body.nx26 .hero__alt:hover { color: #fff; border-color: #6ff0d6; }
+
+body.nx26 .hero__file {
+  display: inline-block; margin-top: 14px;
+  font-family: var(--font-mono); font-size: 12px;
+  color: #8fbfb8; letter-spacing: .01em;
+  word-break: break-all;
+}
+
+body.nx26 .hero__meta { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 20px; padding: 0; list-style: none; }
+body.nx26 .hero__meta li {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 13px; color: var(--on-dark-2);
+}
+body.nx26 .hero__meta svg { width: 14px; height: 14px; color: #45e8c9; flex: none; }
+
+/* ---------- 3. Khung 3D + bản tĩnh dự phòng ---------- */
+body.nx26 .hero__stage { position: relative; display: grid; gap: 16px; }
+
+body.nx26 .h3d {
+  position: relative;
+  height: clamp(300px, 40vw, 460px);
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,.12);
+  background:
+    radial-gradient(120% 90% at 70% 10%, rgba(55,232,200,.10), transparent 60%),
+    linear-gradient(160deg, rgba(12,44,50,.9), rgba(4,18,22,.96));
+  overflow: hidden;
+  box-shadow: 0 30px 60px -40px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.06);
+  touch-action: pan-y;
+}
+body.nx26 .h3d__canvas { display: block; width: 100%; height: 100%; }
+body.nx26 .h3d__grid {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    radial-gradient(circle at 50% 120%, rgba(55,232,200,.10), transparent 62%),
+    repeating-linear-gradient(to right, rgba(255,255,255,.05) 0 1px, transparent 1px 40px);
+  mask-image: linear-gradient(to bottom, transparent, #000 45%, #000 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 45%, #000 100%);
+}
+body.nx26 .h3d__chip {
+  position: absolute; left: 14px; bottom: 14px;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 13px; border-radius: var(--r-pill);
+  background: rgba(6,26,30,.72);
+  border: 1px solid rgba(255,255,255,.14);
+  color: #d8efeb; font-size: 12px;
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+}
+body.nx26 .h3d__chip i {
+  width: 6px; height: 6px; border-radius: 50%; background: #45e8c9;
+  box-shadow: 0 0 0 3px rgba(69,232,201,.18);
+}
+body.nx26 .h3d__hint {
+  position: absolute; right: 14px; bottom: 14px;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: .04em;
+  color: rgba(216,239,235,.5);
+  pointer-events: none;
+}
+
+/* Không có WebGL / giảm chuyển động: tắt cảnh, giữ bản tĩnh vẫn đẹp */
+body.nx26 .h3d__fallback { display: none; position: absolute; inset: 0; }
+body.nx26 .h3d__fallback img {
+  position: absolute; inset: 0; margin: auto;
+  width: 84%; height: auto; max-height: 78%;
+  object-fit: contain; border-radius: 8px;
+  box-shadow: 0 24px 50px -26px rgba(0,0,0,.9);
+}
+body.nx26 .h3d.is-off .h3d__canvas { display: none; }
+body.nx26 .h3d.is-off .h3d__fallback { display: block; }
+
+/* Ảnh giao diện thật: hình chính của khối mở đầu (3D tạm gỡ, chờ Sếp chọn) */
+body.nx26 .hero__shot {
+  position: relative; margin: 0;
+  border-radius: 12px; overflow: hidden;
+  border: 1px solid rgba(255,255,255,.14);
+  box-shadow: 0 30px 60px -40px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.04) inset;
+  transform: none;
+  transition: transform var(--t-enter) var(--ease-out), box-shadow var(--t-enter) var(--ease-out);
+}
+body.nx26 .hero__shot::before { display: none; }
+body.nx26 .hero__shot img { display: block; width: 100%; height: auto; animation: none; }
+body.nx26 .hero__shot figcaption {
+  padding: 8px 12px; font-size: 12px; color: #a9c6c2;
+  background: rgba(6,26,30,.7);
+  border-top: 1px solid rgba(255,255,255,.08);
+}
+@media (min-width: 1024px) and (hover: hover) {
+  body.nx26 .hero__shot:hover { transform: translateY(-4px); }
+}
+
+/* ---------- 4. Khối giới thiệu: hai cột so le, không khuôn giữa ---------- */
+body.nx26 #gioi-thieu .wrap {
+  display: grid; gap: clamp(20px, 4vw, 56px);
+  align-items: start;
+}
+@media (min-width: 900px) {
+  body.nx26 #gioi-thieu .wrap { grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); }
+  body.nx26 #gioi-thieu .sec-head { text-align: left; margin: 0; }
+  body.nx26 #gioi-thieu .sec-head p { margin-left: 0; }
+}
+body.nx26 #gioi-thieu .sec-head h2 { font-size: clamp(1.8rem, 3.6vw, 2.9rem); }
+body.nx26 .seo-copy {
+  margin: 0; font-size: 1.0625rem; line-height: 1.75; color: var(--ink-2);
+  border-left: 2px solid var(--brand-line); padding-left: 18px;
+}
+body.nx26 .seo-links {
+  display: flex; flex-wrap: wrap; gap: 10px; margin-top: var(--s-5);
+}
+body.nx26 .seo-links a {
+  display: inline-flex; align-items: center; min-height: 40px;
+  padding: 0 14px; border-radius: var(--r-pill);
+  border: 1px solid var(--nx-line); background: #fff;
+  font-size: 13.5px; color: var(--ink-2); text-decoration: none;
+  transition: border-color var(--t-tap) var(--ease-out), color var(--t-tap) var(--ease-out), transform var(--t-tap) var(--ease-out);
+}
+body.nx26 .seo-links a:hover { border-color: var(--brand-line); color: var(--brand-ink); transform: translateY(-1px); }
+
+/* ---------- 5. Khác biệt: danh sách mở ra, ảnh là bằng chứng ---------- */
+body.nx26 .feats { display: grid; gap: 0; border-top: 1px solid var(--nx-line); }
+body.nx26 .feat {
+  border-bottom: 1px solid var(--nx-line);
+  background: transparent;
+  border-radius: 0; box-shadow: none;
+  padding: 0;
+  transition: background var(--t-enter) var(--ease-out);
+}
+body.nx26 .feat[open] { background: #fff; }
+body.nx26 .feat > summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: clamp(12px, 2.4vw, 28px);
+  align-items: baseline;
+  padding: clamp(18px, 2.4vw, 28px) clamp(4px, 1.5vw, 18px);
+  cursor: pointer; list-style: none;
+  min-height: 56px;
+}
+body.nx26 .feat > summary::-webkit-details-marker { display: none; }
+body.nx26 .feat__n {
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em;
+  color: var(--nx-stamp); font-weight: 600;
+  padding-top: 4px;
+}
+body.nx26 .feat__t { display: block; }
+body.nx26 .feat__t b {
+  display: block;
+  font-size: clamp(1.05rem, 1.9vw, 1.4rem);
+  line-height: 1.3; letter-spacing: -.015em; color: var(--ink);
+  font-weight: 650;
+}
+body.nx26 .feat__t span {
+  display: block; margin-top: 6px;
+  font-size: .9375rem; line-height: 1.6; color: var(--muted);
+  max-width: 54ch;
+}
+body.nx26 .feat__x {
+  width: 34px; height: 34px; border-radius: 50%;
+  border: 1px solid var(--nx-line);
+  display: inline-flex; align-items: center; justify-content: center;
+  position: relative; flex: none;
+  transition: background var(--t-tap) var(--ease-out), border-color var(--t-tap) var(--ease-out), transform var(--t-enter) var(--ease-out);
+}
+body.nx26 .feat__x::before,
+body.nx26 .feat__x::after {
+  content: ""; position: absolute; background: currentColor; color: var(--ink-2);
+  transition: transform var(--t-enter) var(--ease-out);
+}
+body.nx26 .feat__x::before { width: 12px; height: 1.5px; }
+body.nx26 .feat__x::after { width: 1.5px; height: 12px; }
+body.nx26 .feat[open] .feat__x { background: var(--brand); border-color: var(--brand); }
+body.nx26 .feat[open] .feat__x::before,
+body.nx26 .feat[open] .feat__x::after { background: #fff; }
+body.nx26 .feat[open] .feat__x::after { transform: scaleY(0); }
+body.nx26 .feat > summary:hover .feat__x { border-color: var(--brand-line); }
+
+body.nx26 .feat__body {
+  display: grid; gap: clamp(18px, 3vw, 40px);
+  padding: 0 clamp(4px, 1.5vw, 18px) clamp(24px, 3vw, 36px) clamp(12px, 2.6vw, 44px);
+  animation: nxIn var(--t-enter) var(--ease-out);
+}
+@media (min-width: 860px) {
+  body.nx26 .feat__body { grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); align-items: start; }
+}
+@keyframes nxIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+body.nx26 .feat__body ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+body.nx26 .feat__body li {
+  position: relative; padding-left: 24px;
+  font-size: .9375rem; line-height: 1.65; color: var(--ink-2);
+}
+body.nx26 .feat__body li::before {
+  content: ""; position: absolute; left: 2px; top: .55em;
+  width: 7px; height: 7px; border-radius: 2px;
+  background: var(--brand); opacity: .55;
+}
+body.nx26 .feat__more {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-top: var(--s-4); min-height: 40px;
+  font-size: 14px; font-weight: 600; color: var(--brand-600); text-decoration: none;
+}
+body.nx26 .feat__more:hover { text-decoration: underline; text-underline-offset: 3px; }
+body.nx26 .feat__body figure { margin: 0; }
+body.nx26 .feat__body img {
+  display: block; width: 100%; height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--nx-line);
+  box-shadow: 0 18px 40px -30px rgba(9,40,45,.55);
+}
+body.nx26 .feat__body figure figcaption { margin-top: 8px; font-size: 12px; color: var(--muted-2); }
+
+/* ---------- 6. Chi phí ---------- */
+body.nx26 .dl-plans {
+  display: grid; gap: clamp(16px, 2.4vw, 24px);
+  align-items: stretch;
+}
+@media (min-width: 820px) { body.nx26 .dl-plans { grid-template-columns: 1fr 1fr; } }
+body.nx26 .dl-plan {
+  display: flex; flex-direction: column;
+  padding: clamp(22px, 3vw, 34px);
+  border-radius: 16px;
+  border: 1px solid var(--nx-line);
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(10,30,30,.04);
+  transition: transform var(--t-enter) var(--ease-out), box-shadow var(--t-enter) var(--ease-out);
+}
+body.nx26 .dl-plan:hover { transform: translateY(-3px); box-shadow: 0 22px 44px -32px rgba(9,40,45,.5); }
+body.nx26 .dl-plan__tag {
+  align-self: flex-start;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
+  padding: 5px 10px; border-radius: var(--r-pill);
+  background: var(--brand-soft); color: var(--brand-ink);
+  border: 1px solid var(--brand-line);
+}
+body.nx26 .dl-plan h3 { margin: 16px 0 0; font-size: 1.25rem; letter-spacing: -.015em; }
+body.nx26 .dl-plan p { margin: 8px 0 0; color: var(--muted); line-height: 1.65; font-size: .9375rem; }
+body.nx26 .dl-plan ul { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+body.nx26 .dl-plan li { position: relative; padding-left: 22px; font-size: .9375rem; color: var(--ink-2); line-height: 1.5; }
+body.nx26 .dl-plan li::before {
+  content: ""; position: absolute; left: 0; top: .45em;
+  width: 12px; height: 7px;
+  border-left: 2px solid var(--brand); border-bottom: 2px solid var(--brand);
+  transform: rotate(-45deg);
+}
+body.nx26 .dl-plan .btn { margin-top: auto; }
+body.nx26 .dl-plan > .btn { margin-top: var(--s-6); align-self: flex-start; }
+
+/* Gói trả phí: khối tối duy nhất trong khu vực này */
+body.nx26 .dl-plan--free {
+  background: linear-gradient(155deg, #0b2b30, #051619 78%);
+  border-color: rgba(255,255,255,.1);
+  color: #e9f5f2;
+}
+body.nx26 .dl-plan--free h3 { color: #fff; }
+body.nx26 .dl-plan--free p { color: #b8d2ce; }
+body.nx26 .dl-plan--free li { color: #d6e8e4; }
+body.nx26 .dl-plan--free .dl-plan__tag {
+  background: rgba(69,232,201,.12); color: #7ff0d9; border-color: rgba(69,232,201,.3);
+}
+body.nx26 .dl-plan--free li::before { border-color: #45e8c9; }
+body.nx26 .dl-plan--free .btn--primary { background: #fff; color: #062a26; }
+
+/* ---------- 7. Cài đặt: đường trục dọc ---------- */
+body.nx26 .dl-flow { position: relative; margin: 0; padding: 0 0 0 8px; list-style: none; display: grid; gap: 0; }
+body.nx26 .dl-flow::before {
+  content: ""; position: absolute; left: 25px; top: 20px; bottom: 74px;
+  width: 1px; background: linear-gradient(var(--brand-line), var(--nx-line));
+}
+body.nx26 .dl-flow > li:not(.dl-flow__foot) {
+  position: relative;
+  display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 16px;
+  padding: 0 0 clamp(20px, 2.6vw, 28px);
+}
+body.nx26 .dl-flow__n {
+  grid-row: span 2;
+  width: 36px; height: 36px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: #fff; border: 1px solid var(--brand-line);
+  color: var(--brand-ink); font-family: var(--font-mono); font-size: 13px; font-weight: 600;
+  position: relative; z-index: 1;
+  box-shadow: 0 0 0 6px var(--nx-paper-2);
+}
+body.nx26 .dl-flow > li > span:last-child { font-size: .9375rem; line-height: 1.6; color: var(--ink-2); }
+body.nx26 .dl-flow b { display: block; font-size: 1.0625rem; color: var(--ink); margin-bottom: 4px; letter-spacing: -.01em; }
+body.nx26 .dl-flow__foot {
+  margin-left: 52px; padding: 16px 18px;
+  border-radius: 12px; border: 1px solid var(--warn-line);
+  background: var(--warn-soft); color: #5f4a1d;
+  font-size: 13.5px; line-height: 1.65;
+}
+body.nx26 .dl-flow__foot a { color: #7d5310; font-weight: 600; }
+
+body.nx26 .dl-shots { display: grid; gap: 16px; margin-top: var(--s-6); }
+@media (min-width: 760px) { body.nx26 .dl-shots { grid-template-columns: 1fr 1fr; } }
+body.nx26 .dl-shots figure { margin: 0; }
+body.nx26 .dl-shots img {
+  display: block; width: 100%; height: auto;
+  border-radius: 12px; border: 1px solid var(--nx-line); background: #fff;
+}
+body.nx26 .dl-shots figcaption { margin-top: 8px; font-size: 12.5px; color: var(--muted); }
+
+/* ---------- 8. Lịch sử phiên bản ---------- */
+body.nx26 #release-history .wrap { position: relative; }
+body.nx26 .release-entry {
+  padding: clamp(18px, 2.4vw, 26px) 0;
+  border-top: 1px solid var(--nx-line);
+  max-width: 68rem;
+}
+body.nx26 .release-entry h3 {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px;
+  margin: 0 0 10px;
+  font-family: var(--font-mono); font-size: 1rem; letter-spacing: -.01em;
+}
+body.nx26 .release-entry h3 small {
+  font-family: var(--font-sans); font-size: 12px; font-weight: 400;
+  color: var(--muted-2); letter-spacing: 0;
+}
+body.nx26 .release-entry > ul {
+  margin: 0 0 10px; padding-left: 18px;
+  display: grid; gap: 6px;
+}
+body.nx26 .release-entry li { font-size: .9375rem; line-height: 1.6; color: var(--ink-2); }
+body.nx26 .release-entry p { font-size: .875rem; line-height: 1.6; color: var(--muted); }
+body.nx26 .release-entry a { color: var(--brand-600); font-size: .875rem; }
+
+/* ---------- 9. Người phát triển ---------- */
+body.nx26 .admin-grid { display: grid; gap: 16px; }
+@media (min-width: 860px) { body.nx26 .admin-grid { grid-template-columns: repeat(3, 1fr); } }
+body.nx26 .admin-card {
+  display: flex; flex-direction: column;
+  padding: clamp(22px, 2.6vw, 30px);
+  border-radius: 16px; border: 1px solid var(--nx-line); background: #fff;
+  box-shadow: 0 1px 2px rgba(10,30,30,.04);
+}
+body.nx26 .admin-card h3 { margin: 0 0 8px; font-size: 1.125rem; letter-spacing: -.01em; }
+body.nx26 .admin-card p { margin: 0; color: var(--muted); font-size: .9375rem; line-height: 1.65; }
+body.nx26 .admin-card .btn { margin-top: auto; align-self: flex-start; }
+body.nx26 .admin-card > .btn,
+body.nx26 .admin-card > p + .btn { margin-top: 16px; }
+body.nx26 .admin-qr { width: 132px; height: auto; border-radius: 10px; border: 1px solid var(--nx-line); margin-bottom: 14px; }
+body.nx26 .admin-avatar { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; margin-bottom: 12px; }
+body.nx26 .admin-list { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 10px; }
+body.nx26 .admin-list li { display: grid; grid-template-columns: 20px 1fr; gap: 10px; align-items: start; font-size: .875rem; line-height: 1.55; color: var(--ink-2); }
+body.nx26 .admin-list svg { width: 16px; height: 16px; color: var(--brand); margin-top: 2px; }
+body.nx26 .admin-note { margin-top: 14px !important; font-size: 12.5px; color: var(--muted-2); }
+
+/* ---------- 10. Khối kết ---------- */
+body.nx26 .final {
+  position: relative; overflow: hidden; isolation: isolate;
+  padding: clamp(34px, 6vw, 72px) clamp(22px, 5vw, 64px);
+  border-radius: 20px;
+  background: linear-gradient(150deg, var(--nx-stage-2), var(--nx-stage-0) 72%);
+  color: var(--on-dark);
+  text-align: center;
+}
+body.nx26 .final::before {
+  content: ""; position: absolute; inset: -30% -10% auto -10%; height: 70%;
+  background: radial-gradient(60% 100% at 50% 0%, rgba(69,232,201,.22), transparent 70%);
+  z-index: -1;
+}
+body.nx26 .final h2 {
+  margin: 0 !important;
+  font-size: clamp(1.7rem, 3.6vw, 2.7rem);
+  letter-spacing: -.03em; line-height: 1.1; color: #fff;
+}
+body.nx26 .final p { margin: 14px auto 0; max-width: 40rem; color: var(--on-dark-2); line-height: 1.7; }
+body.nx26 .final .pill--dark {
+  background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16);
+  color: #cfe6e2;
+}
+body.nx26 .final .cta-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 26px; }
+body.nx26 .final .btn { min-height: 50px; }
+body.nx26 .final .btn--light { background: #fff; color: #062a26; }
+body.nx26 .final .btn--onDark { background: rgba(255,255,255,.08); color: #fff; border: 1px solid rgba(255,255,255,.2); }
+
+/* ---------- 11. Header gọn hơn một chút (giữ nguyên cấu trúc) ---------- */
+body.nx26 .hdr {
+  background: rgba(251,251,249,.86);
+  backdrop-filter: saturate(140%) blur(12px);
+  border-bottom: 1px solid var(--nx-line);
+}
+body.nx26 .hdr.is-stuck { box-shadow: 0 8px 24px -20px rgba(9,40,45,.5); }
+body.nx26 .hdr-feature-row { border-top: 1px solid rgba(0,0,0,.05); }
+body.nx26 .logo b { letter-spacing: -.02em; }
+body.nx26 .logo b i { font-style: normal; color: var(--brand); }
+
+/* Chấm tiến độ đọc: mảnh, màu thương hiệu */
+body.nx26 .progress__bar { background: var(--brand); }
+
+/* ---------- 12. Footer ---------- */
+body.nx26 .ftr { background: #061a1e; color: #b8cfcb; }
+body.nx26 .ftr a { color: #d9ebe7; }
+body.nx26 .ftr a:hover { color: #7ff0d9; }
+
+/* ---------- 13. Điện thoại: 390 / 360 ---------- */
+@media (max-width: 1023px) {
+  body.nx26 .hero__shot { width: 100%; }
+  body.nx26 .h3d { height: clamp(260px, 62vw, 340px); }
+}
+@media (max-width: 520px) {
+  body.nx26 .hero { padding-top: 16px; padding-bottom: 32px; }
+  body.nx26 .hero h1 { font-size: clamp(1.8rem, 8.1vw, 2.35rem); margin-top: 14px; }
+  body.nx26 .hero__lead { margin-top: 14px; font-size: 1rem; line-height: 1.65; }
+  body.nx26 .hero__cta { display: grid; gap: 14px; justify-items: stretch; margin-top: 22px; }
+  body.nx26 .hero__cta .btn--lg { width: 100%; justify-content: center; min-height: 48px; }
+  body.nx26 .hero__alt {
+    width: auto; align-self: center; justify-content: center;
+    min-height: 44px; border-bottom: 0; padding: 0 4px;
+    text-decoration: underline; text-underline-offset: 5px;
+    text-decoration-thickness: 1px; text-decoration-color: rgba(255,255,255,.35);
+    font-size: .9375rem;
+  }
+  body.nx26 .hero__alt:hover { text-decoration-color: #6ff0d6; }
+  body.nx26 .hero__file { display: block; margin-top: 10px; text-align: center; font-size: 11px; }
+  body.nx26 .hero__meta { justify-content: center; gap: 6px 14px; margin-top: 16px; }
+  body.nx26 .hero__meta li { font-size: 12px; }
+  body.nx26 .feat > summary { grid-template-columns: auto minmax(0, 1fr) auto; }
+  body.nx26 .feat__t span { font-size: .875rem; }
+  body.nx26 .dl-flow__foot { margin-left: 0; }
+  body.nx26 .sec-head p { font-size: 1rem; }
+}
+
+/* Không trượt ngang ở mọi cỡ */
+body.nx26 main, body.nx26 .hero { overflow-x: clip; }
+
+/* ---------- 14. Giảm chuyển động ---------- */
+@media (prefers-reduced-motion: reduce) {
+  body.nx26 .hero__stagebg::before,
+  body.nx26 .hero__stagebg::after,
+  body.nx26 .hero__pill .pill__dot,
+  body.nx26 .feat__body { animation: none !important; }
+  body.nx26 .h3d { height: clamp(260px, 46vw, 400px); }
+  body.nx26 * { transition-duration: 1ms !important; }
+}

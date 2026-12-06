@@ -15,6 +15,12 @@
 - For the organizer header, also open http://127.0.0.1:8765/tests/organizer-header.html. It checks nine widths (320–1920px), header overflow/hit regions, menu open/ESC/outside close, and XML/PDF tab switching. The organizer site header uses isolated inline .shdr/.snav styles and a disclosure menu below 1024px; keep its business scripts and CSP unchanged.
 - For the PDF companion guidance, open http://127.0.0.1:8765/tests/organizer-companion.html. It tests nine widths, expanded guidance overflow, connection panel controls, simulated status notifications, version warning placement and standalone parsing of a sample XML. Simulated bridge states are UI tests, not a working PDF download. CNTaxTools 1.8.3 has no compatible web PDF bridge; state clearly that a supporting release will come later, while XML/ZIP sorting works independently with outside data and without adding MST to the Windows app.
 - Desktop iframe layout tests are NOT a physical Windows/macOS or Chrome test; state this distinction in reports.
+- The local server may not be free on 8765 (another project can hold it). Start it detached on a spare port from the root, e.g. double-fork `ThreadingHTTPServer(('127.0.0.1', 8770), ...)`, and give the user the port actually answering; a `nohup ... &` inside shell_run dies with the call.
+
+## Homepage interface layer (2026 redesign)
+- The homepage look lives in assets/css/home26.css, loaded in index.html after assets/css/style.css and scoped under `body.nx26`; style.css stays untouched because download/ and gioi-thieu/ share it. Keep tests/release-downloads.test.cjs green: the exact `?v=20261202-v1918g` strings for latest-download.js, main.js and admin.js, one `<h1>`, and every top-level .exe link on v1.9.18.
+- 3D is NOT on the page. assets/js/hero3d.js (invoice stack) and assets/js/three.min.js (608 KB, r149 UMD) are kept unreferenced until the user picks a direction. Before building any 3D or animated background, show options with previews first: tests/hero-options.html holds four scenario mockups (A invoice trays, B card wall, C single sheet, D no 3D). The user decides; never ship a scene straight to the page, and send a real screenshot before calling it done.
+- Reduced motion and no-WebGL both fall back to the static screenshot, which must stay good on its own.
 
 ## Confirmed identity / contacts
 - Facebook admin display name: Nguyễn Đạt. linhnhaxac.vn is a URL slug, not the person's name.

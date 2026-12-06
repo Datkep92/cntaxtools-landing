@@ -25,3 +25,14 @@
 - Đường dẫn cũ `dowload/` và `dowload-setup/` đổi thành trang chuyển hướng tới `/download/` và `/download-setup/`.
 - Sửa nút “Tải CN Tax Tools” trong `404.html` từ bản GitHub v1.9.0 sang `/download/`.
 - Trạng thái: đã kiểm tra cục bộ (5 test, giả lập API bản mới và API lỗi), commit và push master trong cùng phiên. Chưa kiểm tra tải thật trên trình duyệt sau deploy.
+
+## 06/12/2026 — giao diện mới: đang làm trên máy, trang thật giữ bản gốc
+
+- Trang thật cntaxtools.com **vẫn là bản gốc**. Commit `662d046` trả index.html về đúng bản trước thay đổi (so khớp: 0 dòng khác) và đổi luật: **chỉ commit trên máy, không push** cho tới khi người dùng yêu cầu.
+- Đã loại hướng cảnh 3D "ngăn hồ sơ" (`assets/js/hero3d.js`, `assets/js/three.min.js`): chất lượng chưa đạt. Tệp còn trong máy nhưng `index.html` không nạp.
+- Hướng đang làm: nền vũ trụ canvas 2D `assets/js/hero-cosmos.js` — ba lớp sao lệch nhau, tia chữ thập như ảnh thiên văn, dải Ngân Hà chéo, tinh vân nhạt, sao băng, và hiệu ứng con trỏ (sao gần con trỏ bị hút nhẹ vào + quầng sáng). Đã bỏ "đuôi" từng sao vì trông như con nòng nọc.
+- Trang xem trước **chỉ trên máy**, không được commit: `tests/dev-hero-cosmos.html` (kịch bản hoá đơn cũ: `tests/dev-hero-a.html`). `tests/hero-options.html` (bốn kịch bản) đã lên mạng, noindex.
+- Lớp giao diện `assets/css/home26.css` (scoped `body.nx26`) đã viết nhưng index.html **không nạp**, để dành tới khi người dùng duyệt.
+- Server local: cổng **8770** (8765 bị dự án khác chiếm).
+- Bước tiếp: người dùng duyệt nền vũ trụ bằng ảnh thật → ráp vào khối mở đầu → `NODE_OPTIONS=--jitless node --test tests/*.test.cjs` (gần nhất 28/28) → commit trên máy, không push.
+- Chưa làm được trong phiên: tự đọc màn hình (công cụ báo "several focal apps"), nên mỗi lần soát phải xin người dùng một ảnh chụp.

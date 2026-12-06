@@ -79,6 +79,19 @@ body.nx26 .hero {
   color: var(--on-dark);
   overflow: hidden;
   isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: min(78vh, 720px);
+}
+
+/* Nền vũ trụ vẽ bằng canvas, nằm dưới toàn bộ khối */
+body.nx26 .hero__cosmos { position: absolute; inset: 0; z-index: 0; }
+body.nx26 .hero__cosmos canvas { display: block; width: 100%; height: 100%; }
+
+/* Lớp tối phía chữ để chữ luôn đủ tương phản trên nền sao */
+body.nx26 .hero::after {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgba(3, 9, 15, .78) 0%, rgba(3, 9, 15, .52) 40%, rgba(3, 9, 15, .08) 72%);
 }
 body.nx26 .hero__stagebg {
   position: absolute; inset: 0; z-index: 0; pointer-events: none;
@@ -586,6 +599,10 @@ body.nx26 .ftr a:hover { color: #7ff0d9; }
 
 /* ---------- 13. Điện thoại: 390 / 360 ---------- */
 @media (max-width: 1023px) {
+  body.nx26 .hero { min-height: 0; }
+  body.nx26 .hero::after {
+    background: linear-gradient(180deg, rgba(3, 9, 15, .5) 0%, rgba(3, 9, 15, .74) 58%, rgba(3, 9, 15, .92) 100%);
+  }
   body.nx26 .hero__shot { width: 100%; }
   body.nx26 .h3d { height: clamp(260px, 62vw, 340px); }
 }

@@ -244,8 +244,9 @@ code {
 .fx-figure figcaption { margin-top: var(--s-3); font-size: var(--fs-2); color: var(--muted); }
 .fx-figure--small { max-width: 620px; }
 
-.fx-body { display: grid; gap: var(--s-4); }
+.fx-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
 .fx-section {
+  min-width: 0;
   padding: clamp(var(--s-4), 2.4vw, var(--s-6));
   background: var(--paper);
   border: 1px solid var(--line);
@@ -290,7 +291,11 @@ code {
 
 /* ---------- Bảng dữ liệu mẫu ---------- */
 .fx-demo > p { color: var(--muted); font-size: var(--fs-2); }
-.fx-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.fx-table-wrap {
+  max-width: 100%;
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
 .fx-demo table {
   width: 100%; border-collapse: collapse;
   font-size: var(--fs-2);
@@ -374,6 +379,11 @@ code {
 /* ---------- Mobile ---------- */
 @media (max-width: 900px) {
   .fx-head__tag { display: none; }
+}
+@media (max-width: 560px) {
+  /* Header hẹp: chỉ còn logo và nút tải; các liên kết phụ đã có ở chân trang
+     và trong dải tab, giữ lại sẽ đẩy hàng header rộng hơn màn hình. */
+  .fx-head__nav { display: none; }
 }
 @media (max-width: 620px) {
   .fx-wrap { width: min(100% - 24px, 1120px); }

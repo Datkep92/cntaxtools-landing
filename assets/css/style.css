@@ -564,6 +564,7 @@ code, .inst-code, .dlm-code {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--s-5);
 }
+.install-panels > * { min-width: 0; }
 .install-panel {
   min-width: 0;
   display: flex; flex-direction: column;
@@ -661,6 +662,7 @@ code, .inst-code, .dlm-code {
   gap: var(--s-4);
   max-width: 1020px; margin-inline: auto;
 }
+.admin-grid > * { min-width: 0; }
 .admin-card {
   display: flex; flex-direction: column; align-items: center;
   padding: var(--s-5);
@@ -735,6 +737,7 @@ code, .inst-code, .dlm-code {
   padding-block: var(--s-7) calc(var(--s-6) + env(safe-area-inset-bottom));
 }
 .ftr-in { display: grid; gap: var(--s-6); }
+.ftr-in > * { min-width: 0; }
 @media (min-width: 780px) { .ftr-in { grid-template-columns: 1.6fr 1fr 1.2fr; } }
 .ftr-brand p { margin-top: var(--s-3); max-width: 38ch; font-size: var(--fs-2); color: var(--muted); }
 .ftr h3 {

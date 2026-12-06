@@ -455,7 +455,7 @@ function pageHtml(page) {
 <meta name="twitter:image" content="${ORIGIN}/assets/img/og-cover.png">
 <link rel="icon" type="image/png" sizes="64x64" href="../assets/img/app-icon.png">
 <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
-<link rel="stylesheet" href="../assets/css/features.css?v=20261206-ui2">
+<link rel="stylesheet" href="../assets/css/features.css?v=20261206-ui3">
 <script type="application/ld+json">
 ${schema(page)}
 </script>

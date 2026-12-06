@@ -455,7 +455,7 @@ function pageHtml(page) {
 <meta name="twitter:image" content="${ORIGIN}/assets/img/og-cover.png">
 <link rel="icon" type="image/png" sizes="64x64" href="../assets/img/app-icon.png">
 <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
-<link rel="stylesheet" href="../assets/css/features.css?v=20261202-v1918g">
+<link rel="stylesheet" href="../assets/css/features.css?v=20261206-ui2">
 <script type="application/ld+json">
 ${schema(page)}
 </script>
@@ -471,35 +471,58 @@ ${schema(page)}
     </nav>
     <a class="fx-dl" href="${dl}" data-dl>Tải <span data-dl-ver>v${VERSION}</span></a>
   </div>
-</header>
-<main id="main" class="fx-wrap">
-  <nav class="fx-crumb" aria-label="Đường dẫn"><a href="../">Trang chủ</a><span aria-hidden="true">›</span><span>${esc(page.h1)}</span></nav>
-  <section class="fx-hero">
-    <p class="fx-eyebrow">${isFeature ? 'Tính năng trên ứng dụng Windows' : 'Thông tin CNTaxTools'}</p>
-    <h1>${esc(page.h1)}</h1>
-    <p class="fx-lead">${esc(page.intro)}</p>
-    <div class="fx-actions">
-      <a class="fx-btn fx-btn--primary" href="${dl}" data-dl>Tải ứng dụng <span data-dl-ver>v${VERSION}</span></a>
-      <a class="fx-btn" href="../huong-dan/">Xem hướng dẫn sử dụng</a>
-      <a class="fx-btn fx-btn--ghost" href="${setup}" data-dl data-dl-kind="setup">Bản cài đặt</a>
+  <div class="fx-strip">
+    <div class="fx-wrap">
+      <nav class="fx-strip__list" aria-label="Tính năng chính">
+        <a href="../tong-quan/">Tổng quan</a>
+        <a href="../tra-cuu-va-tai/">Tải hóa đơn</a>
+        <a href="../du-lieu/">Dữ liệu</a>
+        <a href="../sao-ke-ngan-hang/">Sao kê</a>
+        <a href="../tra-cuu-mst/">Tra cứu MST</a>
+        <a href="../to-khai-thue/">Tờ khai</a>
+        <a href="../cong-cu-ho-tro/">PDF gốc</a>
+        <a href="../tong-hop-gtgt/">GTGT</a>
+        <a href="../ung-dung-tich-hop/">Tiện ích</a>
+        <a href="../phan-loai-hoa-don/">Phân loại</a>
+        <a href="../tai-hoa-don-goc/">Tải PDF</a>
+      </nav>
     </div>
-    <nav class="fx-topics" aria-label="Các tab chức năng">
-      ${topicsHtml(page.slug)}
-    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="fx-wrap">
+    <nav class="fx-crumb" aria-label="Đường dẫn"><a href="../">Trang chủ</a><span aria-hidden="true">›</span><span>${esc(page.h1)}</span></nav>
+  </div>
+  <section class="fx-hero">
+    <div class="fx-wrap">
+      <p class="fx-eyebrow">${isFeature ? 'Tính năng trên ứng dụng Windows' : 'Thông tin CNTaxTools'}</p>
+      <h1>${esc(page.h1)}</h1>
+      <p class="fx-lead">${esc(page.intro)}</p>
+      <div class="fx-actions">
+        <a class="fx-btn fx-btn--primary" href="${dl}" data-dl>Tải ứng dụng <span data-dl-ver>v${VERSION}</span></a>
+        <a class="fx-btn" href="../huong-dan/">Xem hướng dẫn sử dụng</a>
+        <a class="fx-btn fx-btn--ghost" href="${setup}" data-dl data-dl-kind="setup">Bản cài đặt</a>
+      </div>
+      <nav class="fx-topics" aria-label="Các tab chức năng">
+        ${topicsHtml(page.slug)}
+      </nav>
+    </div>
   </section>
-  ${demoImage}${extraImages}
-  <div class="fx-body">${body}${demoTableHtml(page)}</div>
-  <aside class="fx-related">
-    <h2>Xem thêm</h2>
-    <nav aria-label="Liên kết liên quan">
-      <a href="../huong-dan/">Hướng dẫn sử dụng CNTaxTools</a>
-      <a href="../cau-hoi-thuong-gap/">Câu hỏi thường gặp</a>
-      <a href="../dieu-khoan/">Điều khoản sử dụng</a>
-      <a href="../lien-he/">Liên hệ và hỗ trợ</a>
-      <a href="../phan-loai-hoa-don/">Phân loại hóa đơn XML/ZIP</a>
-      <a href="../tai-hoa-don-goc/">Tải hóa đơn gốc PDF</a>
-    </nav>
-  </aside>
+  <div class="fx-wrap fx-main">
+    ${demoImage}${extraImages}
+    <div class="fx-body">${body}${demoTableHtml(page)}</div>
+    <aside class="fx-related">
+      <h2>Xem thêm</h2>
+      <nav aria-label="Liên kết liên quan">
+        <a href="../huong-dan/">Hướng dẫn sử dụng CNTaxTools</a>
+        <a href="../cau-hoi-thuong-gap/">Câu hỏi thường gặp</a>
+        <a href="../dieu-khoan/">Điều khoản sử dụng</a>
+        <a href="../lien-he/">Liên hệ và hỗ trợ</a>
+        <a href="../phan-loai-hoa-don/">Phân loại hóa đơn XML/ZIP</a>
+        <a href="../tai-hoa-don-goc/">Tải hóa đơn gốc PDF</a>
+      </nav>
+    </aside>
+  </div>
 </main>
 <a class="zalo-float" href="https://zalo.me/0932155035" target="_blank" rel="noopener" aria-label="Cần hỗ trợ? Nhắn Zalo" title="Cần hỗ trợ? Nhắn Zalo">
   <span class="zalo-float__ic" aria-hidden="true">Z</span>
@@ -522,6 +545,7 @@ ${schema(page)}
 function sitemap() {
   const urls = [
     ['', LASTMOD, 'weekly', '1.0'],
+    ['gioithieu/', '2026-12-05', 'monthly', '0.8'],
     ['huong-dan/', '2026-12-02', 'monthly', '0.8'],
     ['phan-loai-hoa-don/', '2026-11-06', 'weekly', '0.9'],
     ['tai-hoa-don-goc/', '2026-11-06', 'weekly', '0.9'],

@@ -6,6 +6,7 @@
 - Root index.html, assets/css/style.css, assets/js/main.js and assets/js/admin.js provide the landing UI. phan-loai-hoa-don/index.html is the separate built organizer tool. It has a strict inline CSP; do not load the landing stylesheet globally into it.
 - download/index.html is the single ad landing for the two old download URLs; download-setup/index.html only forwards to it (staff code preserved), so old links keep working. Both share assets/css/style.css (the landing components live there: .hero, .feats, .dl-plan, .dl-flow, .dl-faq, .dl-foot) and keep every install link on the shared latest-download.js loader plus the ?staff= referral code; the noindex/shared-loader expectations in tests/release-downloads.test.cjs apply to both. The homepage reuses the same hero and feature-list components.
 - Bump the stylesheet/script query version in index.html after changes to avoid stale browser cache.
+- After each finished change: commit locally and push master (the user asked for push to happen without asking again), then check that HEAD equals origin/master.
 
 ## Run / test
 - Serve locally: `python3 -m http.server 8765 --bind 127.0.0.1` from the root.

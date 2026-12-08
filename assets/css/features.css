@@ -119,6 +119,7 @@ code {
 .fx-head__nav a:hover { color: var(--ink); background: var(--bg-2); }
 .fx-dl {
   display: inline-flex; align-items: center; justify-content: center;
+  gap: .35em;
   flex: none; min-height: 44px; padding: 0 var(--s-4);
   border-radius: var(--r-1);
   background: var(--brand); color: #fff;
@@ -213,6 +214,7 @@ code {
 }
 .fx-btn {
   display: inline-flex; align-items: center; justify-content: center;
+  gap: .35em;
   min-height: 46px; padding: 0 var(--s-4);
   border-radius: var(--r-1);
   border: 1px solid #fff; background: #fff; color: var(--navy);

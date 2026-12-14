@@ -160,7 +160,7 @@ body{background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system
           <p>Ngân hàng <b>ACB</b></p>
           <p>Số tài khoản <b>28776081</b></p>
           <p>Chủ tài khoản <b>NGUYEN QUOC DAT</b></p>
-          <span class="memo">Nội dung: tên gói · kỳ hạn · số Zalo</span>
+          <span class="memo">Nội dung: tên gói · kỳ hạn</span>
         </div>
       </details>
     </section>
@@ -173,21 +173,13 @@ body{background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system
       <div>
         <span class="eyebrow">ĐĂNG KÝ GÓI SỬ DỤNG</span>
         <h2 id="sheet-title">Đăng ký gói sử dụng</h2>
-        <p>Điền thông tin để tạo nội dung đăng ký và mã thanh toán.</p>
+        <p>Quét mã để thanh toán, rồi gửi nội dung qua Zalo để nhận key.</p>
       </div>
       <button type="button" class="close" id="sheet-close" aria-label="Đóng">×</button>
     </header>
 
     <p class="quote" id="quote"></p>
-    <p class="err" id="sheet-err" role="alert"></p>
-
-    <form id="sheet-form" novalidate>
-      <label for="name">Họ và tên<input id="name" name="name" type="text" autocomplete="name" maxlength="100" placeholder="Nguyễn Văn A"></label>
-      <label for="phone">Số điện thoại / Zalo<input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="09xxxxxxxx"></label>
-      <button type="submit" class="primary" id="sheet-submit">Hiển thị thông tin thanh toán</button>
-    </form>
-
-    <section id="details" hidden>
+    <section id="details">
       <div class="pay-grid">
         <div class="qr-frame" id="qr-frame"><img src="assets/img/qr-chuyen-khoan-acb.jpg" width="540" height="660" alt="Mã QR VietQR ngân hàng ACB, chủ tài khoản NGUYEN QUOC DAT, số tài khoản 28776081"></div>
         <div>
@@ -232,13 +224,7 @@ body{background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system
   var cards = Array.prototype.slice.call(plans.querySelectorAll('.plan'));
   var dots = Array.prototype.slice.call(document.querySelectorAll('.dot'));
   var sheet = document.getElementById('sheet');
-  var form = document.getElementById('sheet-form');
-  var details = document.getElementById('details');
-  var nameInput = document.getElementById('name');
-  var phoneInput = document.getElementById('phone');
-  var err = document.getElementById('sheet-err');
   var quote = document.getElementById('quote');
-  var submit = document.getElementById('sheet-submit');
   var amount = document.getElementById('pay-amount');
   var memo = document.getElementById('memo');
   var status = document.getElementById('status');
@@ -295,15 +281,14 @@ body{background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system
 
   function openSheet(id) {
     plan = id;
-    currentText = '';
-    details.hidden = true;
     status.textContent = '';
-    err.textContent = '';
-    submit.textContent = id === 'FREE' ? 'Tạo nội dung đăng ký Free' : 'Hiển thị thông tin thanh toán';
     quote.textContent = id + ' · ' + limits[id] + ' · ' + termLabel[term] + ' · ' + money(prices[id][term]);
+    amount.textContent = money(prices[id][term]);
+    memo.textContent = id + ' ' + termAscii[term];
+    currentText = buildText();
     sheet.hidden = false;
     document.body.style.overflow = 'hidden';
-    nameInput.focus();
+    document.getElementById('sheet-close').focus();
   }
 
   function closeSheet() {
@@ -312,14 +297,12 @@ body{background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system
     plan = null;
   }
 
-  function buildText(name, phone) {
+  function buildText() {
     var lines = [
       'CN TAX TOOLS - DANG KY BAN QUYEN',
       'Goi: ' + plan + ' | Ky han: ' + termAscii[term],
-      'Ten: ' + name,
-      'So Zalo: ' + phone,
       'So tien: ' + prices[plan][term] + ' VND',
-      'Noi dung CK: ' + plan + ' ' + termAscii[term] + ' ' + phone
+      'Noi dung CK: ' + plan + ' ' + termAscii[term]
     ];
     if (plan === 'FREE') lines.push('Khong can chuyen tien. Dung Free 1 MST trong ung dung.');
     lines.push('ACB - 28776081 - NGUYEN QUOC DAT');
@@ -359,20 +342,6 @@ body{background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system
     openBtns[b].addEventListener('click', function () { openSheet(this.getAttribute('data-plan-open')); });
   }
 
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var name = nameInput.value.trim();
-    var phone = phoneInput.value.trim();
-    if (!name) { err.textContent = 'Vui lòng nhập họ tên.'; nameInput.focus(); return; }
-    if (!/^0\d{9}$/.test(phone)) { err.textContent = 'Số Zalo phải có đúng 10 số và bắt đầu bằng 0.'; phoneInput.focus(); return; }
-    err.textContent = '';
-    currentText = buildText(name, phone);
-    amount.textContent = money(prices[plan][term]);
-    memo.textContent = plan + ' ' + termLabel[term] + ' ' + phone;
-    details.hidden = false;
-    copyAndReport(currentText, 'Đã sao chép nội dung. Dán vào Zalo và gửi.', 'Chưa tự sao chép được. Bấm “Sao chép nội dung” bên dưới.');
-  });
-
   document.getElementById('copy-info').addEventListener('click', function () {
     copyAndReport(currentText, 'Đã sao chép thông tin thanh toán.', 'Chưa sao chép được. Hãy chọn nội dung trong ô trên.');
   });
@@ -392,6 +361,8 @@ body{background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system
 
   render();
   paintDots();
+  // Trên điện thoại cũng hiện địa chỉ /thanhtoan/
+  window.addEventListener('load', function () { history.replaceState(null, '', 'thanhtoan/' + location.search); });
 })();
 </script>
 <a class="fab" href="https://zalo.me/0932155035" target="_blank" rel="noopener noreferrer" aria-label="Liên hệ Admin qua Zalo để nhận key"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 3V6a2 2 0 0 1 2-2Z"/><path d="M8 8h8l-8 6h8"/></svg><span>Liên hệ Admin</span></a>

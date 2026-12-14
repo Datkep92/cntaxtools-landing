@@ -335,7 +335,7 @@ const supports = [
     intro: 'Bạn cần trao đổi về cách dùng, góp ý tính năng hoặc báo lỗi? Hãy dùng một trong các kênh chính thức dưới đây để được hỗ trợ và tránh nhầm kênh không liên quan.',
     sections: [
       ['Kênh chính thức', [
-        'Người phát triển: Nguyễn Đạt. Zalo hiển thị: 0395995035 — liên kết chính thức: https://zalo.me/0932155035.',
+        'Người phát triển: Nguyễn Đạt. Zalo: 0932155035 — https://zalo.me/0932155035.',
         'Nhóm cộng đồng CNTaxTools trên Zalo: nơi hỏi đáp, góp ý và nhận thông báo bản mới. Các kênh Facebook, TikTok và GitHub được liên kết từ trang chủ cntaxtools.com.'
       ]],
       ['Nên gửi thông tin gì khi báo lỗi', [

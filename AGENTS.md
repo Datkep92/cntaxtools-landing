@@ -25,5 +25,5 @@
 
 ## Confirmed identity / contacts
 - Facebook admin display name: Nguyễn Đạt. linhnhaxac.vn is a URL slug, not the person's name.
-- Intentionally display Zalo number 0395995035, but link to https://zalo.me/0932155035, per user correction.
+- Zalo number shown and linked: 0932155035 (https://zalo.me/0932155035). The user replaced the older display number on 14/12/2026.
 - Mobile admin info belongs at the bottom of the menu; desktop uses an accessible person-icon modal. Do not add another admin button to the narrow mobile header.

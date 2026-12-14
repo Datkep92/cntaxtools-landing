@@ -6,7 +6,7 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const ORIGIN = 'https://cntaxtools.com';
 const LASTMOD = '2026-12-02';
-const VERSION = '1.9.18';
+const VERSION = '1.9.23';
 const dl = `https://github.com/Datkep92/HoaDonNhe/releases/download/v${VERSION}/CN-Tax-Tools-v${VERSION}.exe`;
 const setup = `https://github.com/Datkep92/HoaDonNhe/releases/download/v${VERSION}/CN-Tax-Tools-Setup-v${VERSION}.exe`;
 
@@ -536,7 +536,7 @@ ${schema(page)}
     </nav>
   </div>
 </footer>
-<script src="../assets/js/latest-download.js?v=20261202-v1918g" defer></script>
+<script src="../assets/js/latest-download.js?v=20261215-v1923g" defer></script>
 </body>
 </html>
 `;

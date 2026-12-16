@@ -656,3 +656,5 @@ body.nx26 .release-entry .hint a { text-decoration: underline; }
 body.nx26 .ftr-brand .logo b { color: #eaf4ff; }
 body.nx26 .ftr-brand .logo i { color: #5eead4; }
 body.nx26 .ftr-brand p { color: #b7c7d6; }
+body.nx26 > footer h3 { color: #eaf4ff; }
+body.nx26 > footer li span, body.nx26 > footer li, body.nx26 > footer small { color: #b7c7d6; }

@@ -658,3 +658,4 @@ body.nx26 .ftr-brand .logo i { color: #5eead4; }
 body.nx26 .ftr-brand p { color: #b7c7d6; }
 body.nx26 > footer h3 { color: #eaf4ff; }
 body.nx26 > footer li span, body.nx26 > footer li, body.nx26 > footer small { color: #b7c7d6; }
+body.nx26 > footer span, body.nx26 > footer span b, body.nx26 > footer span a, body.nx26 > footer p, body.nx26 > footer li a { color: #b7c7d6; }

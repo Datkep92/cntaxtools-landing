@@ -555,7 +555,10 @@
         mobile.hidden = name !== 'mobile';
       }
       var note = box.querySelector('.dlm__bd > p.dlm-note');
-      if (note) note.hidden = name === 'mobile';
+      if (note) note.hidden = name === 'mobile' || name === 'edge';
+      var support = box.querySelector('.ver-support');
+      if (support) support.hidden = name === 'edge';
+      dlg.classList.toggle('is-simple', name === 'edge');
       edgeView.hidden = name !== 'edge';
       choices.hidden = name !== 'choices';
       help.hidden = name !== 'help';
@@ -563,7 +566,7 @@
       if (back) back.hidden = !IS_EDGE;
       var sub = box.querySelector('[data-ver-sub]');
       if (sub) sub.hidden = name !== 'choices';
-      if (title) title.textContent = name === 'mobile' ? 'Ứng dụng dành cho máy tính' : name === 'edge' ? 'Tải bằng Google Chrome'
+      if (title) title.textContent = name === 'mobile' ? 'Ứng dụng dành cho máy tính' : name === 'edge' ? 'Hãy tải bằng Google Chrome'
         : name === 'edgehelp' ? 'Đang tải bằng Edge? Làm theo hình'
         : name === 'help' ? 'Tải chưa được? Làm theo đây' : 'Chọn phiên bản để tải';
       var body = box.querySelector('.dlm__bd');
@@ -649,8 +652,8 @@
         statuses.forEach(function (el) { el.textContent = text || ''; });
       }
       function copy(url) {
-        var done = function () { setStatus('✓ Đã sao chép xong. Giờ làm tiếp bước 2.'); };
-        var fail = function () { setStatus('Không sao chép được. Hãy copy link này: ' + url); };
+        var done = function () { setStatus('✓ Đã sao chép. Mở Chrome, dán vào thanh địa chỉ rồi nhấn Enter.'); };
+        var fail = function () { setStatus('Không sao chép được. Hãy gõ vào Chrome: ' + url); };
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(url).then(done, fail);
           return;
@@ -673,8 +676,7 @@
           event.preventDefault();
           var kind = button.getAttribute('data-ver-copy');
           var link = document.getElementById('ver-' + kind);
-          var url = (link && link.getAttribute('href')) ||
-            (kind === 'setup' ? setupUrl() : portableUrl());
+          var url = kind === 'page' ? 'https://cntaxtools.com/' : link.getAttribute('href');
           copy(url);
         });
       });

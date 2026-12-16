@@ -1468,3 +1468,14 @@ body:has(.dock.is-on) .zalo-float:hover { transform: translateY(-76px); }
 }
 [data-ver-mobile] figure { margin: 0; display: grid; gap: 6px; }
 [data-ver-mobile] figcaption { font-weight: 700; }
+.ver-support[hidden] { display: none; }
+.ver-simple { display: grid; gap: 16px; justify-items: center; text-align: center; }
+.ver-simple .ver-group { width: 100%; }
+.ver-url { margin: 0; padding: 12px; border: 2px dashed var(--brand); border-radius: 12px; font-size: 1.5rem; font-weight: 800; }
+.ver-small { margin: 0; text-align: center; font-size: .9rem; color: var(--muted); }
+.ver-small button, .ver-small a { border: 0; background: none; padding: 4px; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
+@media (min-width: 900px) {
+  .ver-modal__box.is-simple { width: min(100%, 720px); }
+  .ver-simple { grid-template-columns: auto minmax(0, 1fr); gap: 28px; align-items: center; justify-items: start; text-align: left; padding: 8px 12px; }
+  .ver-simple img { width: 140px; height: 140px; }
+}

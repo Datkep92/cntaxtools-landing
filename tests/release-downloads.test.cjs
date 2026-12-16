@@ -38,7 +38,7 @@ test('latest release source loads before the homepage script', () => {
   assert.ok(mainAt >= 0, 'main.js is loaded');
   assert.ok(latestAt < mainAt, 'latest-download.js must load before main.js');
   assert.ok(html.includes('assets/js/latest-download.js?v=20261215-v1923g'));
-  assert.ok(html.includes('assets/js/main.js?v=20261217-mobile1'));
+  assert.ok(html.includes('assets/js/main.js?v=20261217-simple'));
   assert.ok(html.includes('assets/js/admin.js?v=20261215-v1923g'));
 });
 

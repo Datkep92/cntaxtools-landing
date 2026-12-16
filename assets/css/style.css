@@ -1446,3 +1446,5 @@ body:has(.dock.is-on) .zalo-float:hover { transform: translateY(-76px); }
 .ver-choice--solid .ver-choice__desc, .ver-choice--solid .ver-choice__file { color: var(--on-brand); }
 [data-ver-edge-back][hidden] { display: none; }
 .ver-support { display: grid; gap: 10px; padding-top: 12px; border-top: 1px solid var(--line); }
+.ver-shot { display: block; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.ver-shot img { display: block; width: 100%; height: auto; }

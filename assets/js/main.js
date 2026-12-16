@@ -480,10 +480,42 @@
 
     var help = box.querySelector('[data-ver-help]');
 
-    /* Ba màn: 'edge' (hướng dẫn tải bằng Chrome), 'choices' (hai nút tải),
-       'help' (đã tải 2 lần mà có vẻ chưa được). */
+    /* Hướng dẫn có hình cho khách tải bằng Edge — dựng khi cần đến. */
+    var EDGE_HELP = [
+      '<p class="ver-why">File đang được tải bằng <strong>Edge</strong>. Nếu Edge hoặc Windows chặn, hãy làm theo hình. Bấm vào hình để xem lớn.</p>',
+      '<ol class="ver-steps">',
+      '<li>',
+      '<b>Edge báo “không thường được tải xuống”</b>',
+      '<span>Đưa chuột vào tên file, bấm dấu <strong>…</strong> rồi chọn <strong>Giữ lại (Keep)</strong>.</span>',
+      '<a class="ver-shot" href="assets/images/install/edge-keep.svg" target="_blank" rel="noopener"><img src="assets/images/install/edge-keep.svg" width="720" height="380" loading="lazy" alt="Minh họa Edge: bấm dấu ba chấm cạnh file rồi chọn Giữ lại"></a>',
+      '</li>',
+      '<li>',
+      '<b>Edge hỏi lại lần nữa</b>',
+      '<span>Bấm <strong>Hiển thị thêm (Show more)</strong>, rồi chọn <strong>Vẫn giữ (Keep anyway)</strong>.</span>',
+      '<a class="ver-shot" href="assets/images/install/edge-keep-anyway.svg" target="_blank" rel="noopener"><img src="assets/images/install/edge-keep-anyway.svg" width="720" height="380" loading="lazy" alt="Minh họa Edge: chọn Vẫn giữ"></a>',
+      '</li>',
+      '<li>',
+      '<b>Mở file, Windows hiện bảng cảnh báo</b>',
+      '<span>Bấm chữ <strong>More info</strong>.</span>',
+      '<a class="ver-shot" href="assets/images/install/windows-more-info.png" target="_blank" rel="noopener"><img src="assets/images/install/windows-more-info.png" width="538" height="514" loading="lazy" alt="Bảng Windows protected your PC, mũi tên chỉ vào More info"></a>',
+      '</li>',
+      '<li>',
+      '<b>Cho phép chạy</b>',
+      '<span>Bấm <strong>Run anyway</strong>.</span>',
+      '<a class="ver-shot" href="assets/images/install/windows-run-anyway.svg" target="_blank" rel="noopener"><img src="assets/images/install/windows-run-anyway.svg" width="720" height="450" loading="lazy" alt="Minh họa nút Run anyway"></a>',
+      '</li>',
+      '</ol>',
+      '<button type="button" class="btn btn--primary btn--lg" data-ver-edge-back>Làm không được? Tải bằng Chrome</button>',
+      '<button type="button" class="btn btn--ghost btn--lg" data-ver-edge-skip>Tải lại file</button>'
+    ].join('');
+
+    /* Bốn màn: 'edge' (hướng dẫn tải bằng Chrome), 'choices' (hai nút tải),
+       'edgehelp' (đang tải bằng Edge), 'help' (đã tải 2 lần). */
     function showView(name) {
-      if (!edgeView || !choices || !help) return;
+      var edgeHelp = box.querySelector('[data-ver-edgehelp]');
+      if (!edgeView || !choices || !help || !edgeHelp) return;
+      if (name === 'edgehelp' && !edgeHelp.firstChild) edgeHelp.innerHTML = EDGE_HELP;
+      edgeHelp.hidden = name !== 'edgehelp';
       edgeView.hidden = name !== 'edge';
       choices.hidden = name !== 'choices';
       help.hidden = name !== 'help';
@@ -492,6 +524,7 @@
       var sub = box.querySelector('[data-ver-sub]');
       if (sub) sub.hidden = name !== 'choices';
       if (title) title.textContent = name === 'edge' ? 'Tải bằng Google Chrome'
+        : name === 'edgehelp' ? 'Đang tải bằng Edge? Làm theo hình'
         : name === 'help' ? 'Tải chưa được? Làm theo đây' : 'Chọn phiên bản để tải';
       var body = box.querySelector('.dlm__bd');
       if (body) body.scrollTop = 0;
@@ -547,7 +580,9 @@
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
         event.preventDefault();
         report();
-        if (addTry() >= 2) showView(IS_EDGE ? 'edge' : 'help');
+        var tries = addTry();
+        if (IS_EDGE) showView(tries >= 2 ? 'edge' : 'edgehelp');
+        else if (tries >= 2) showView('help');
         else close();
         var target = link.getAttribute('href');
         if (target) window.location.href = target;

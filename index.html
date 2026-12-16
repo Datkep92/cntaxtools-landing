@@ -61,8 +61,8 @@
      Tham số ?v= giúp tải lại ngay sau khi deploy — GitHub Pages cache tài nguyên
      tĩnh 10 phút, không có tham số này người dùng dễ thấy bản CSS cũ. -->
 <link rel="preload" as="image" href="assets/img/logo.png" type="image/png">
-<link rel="preload" as="style" href="assets/css/style.css?v=20261216-edge">
-<link rel="stylesheet" href="assets/css/style.css?v=20261216-edge">
+<link rel="preload" as="style" href="assets/css/style.css?v=20261216-edge2">
+<link rel="stylesheet" href="assets/css/style.css?v=20261216-edge2">
 <link rel="stylesheet" href="assets/css/home26.css?v=20261206-c1">
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -827,7 +827,7 @@
       <div>
         <span class="dlm__badge">Tải CNTaxTools</span>
         <h2 id="ver-modal-t">Chọn phiên bản để tải</h2>
-        <p>Đang cung cấp <strong data-dl-ver>v1.9.23</strong>. Bản setup và bản không cài là cùng một phiên bản.</p>
+        <p data-ver-sub>Đang cung cấp <strong data-dl-ver>v1.9.23</strong>. Bản setup và bản không cài là cùng một phiên bản.</p>
       </div>
       <button class="dlm__x" type="button" data-ver-close aria-label="Đóng">
         <svg aria-hidden="true"><use href="#i-x"/></svg>
@@ -835,15 +835,28 @@
     </div>
     <div class="dlm__bd">
       <div class="ver-group" data-ver-edge hidden>
-        <button type="button" class="btn btn--primary btn--lg" data-ver-copy="setup">Sao chép link để tải bằng Chrome</button>
-        <div class="dlm-note">
-          <ol>
-            <li>Mở <strong>Google Chrome</strong>.</li>
-            <li>Bấm vào thanh địa chỉ, nhấn <strong>Ctrl + V</strong>.</li>
-            <li>Nhấn <strong>Enter</strong>, bản setup sẽ tự tải về.</li>
-          </ol>
-        </div>
-        <span class="ver-copy-status" data-ver-copy-status role="status" aria-live="polite"></span>
+        <p class="ver-why">Trình duyệt bạn đang dùng (<strong>Edge</strong>) hay chặn file mới tải về. Tải bằng <strong>Google Chrome</strong> sẽ dễ hơn. Bạn làm lần lượt 4 bước dưới đây:</p>
+        <ol class="ver-steps">
+          <li>
+            <b>Bấm nút màu xanh này</b>
+            <button type="button" class="btn btn--primary btn--lg" data-ver-copy="setup">Sao chép link tải</button>
+            <span class="ver-copy-status" data-ver-copy-status role="status" aria-live="polite"></span>
+          </li>
+          <li>
+            <b>Mở Google Chrome</b>
+            <span>Bấm phím <kbd>⊞ Windows</kbd> trên bàn phím, gõ chữ <kbd>chrome</kbd> rồi nhấn <kbd>Enter</kbd>.</span>
+            <span>Máy chưa có Chrome? <a href="https://www.google.com/chrome/" target="_blank" rel="noopener">Cài Chrome tại đây</a>.</span>
+          </li>
+          <li>
+            <b>Dán link vào Chrome</b>
+            <span>Giữ phím <kbd>Ctrl</kbd> và bấm phím <kbd>V</kbd>, sau đó nhấn <kbd>Enter</kbd>. File sẽ tự tải về.</span>
+          </li>
+          <li>
+            <b>Mở file vừa tải</b>
+            <span>Trong Chrome nhấn <kbd>Ctrl</kbd> + <kbd>J</kbd>, rồi bấm vào tên file <strong>CN-Tax-Tools</strong>.</span>
+            <span>Nếu hiện bảng xanh “Windows protected your PC”: bấm <strong>More info</strong>, rồi bấm <strong>Run anyway</strong>.</span>
+          </li>
+        </ol>
         <button type="button" class="btn btn--primary btn--lg" data-ver-copy="portable">Sao chép link bản không cần cài</button>
         <button type="button" class="btn btn--primary btn--lg" data-ver-edge-skip>Vẫn tải bằng Edge</button>
       </div>
@@ -949,7 +962,7 @@
 </dialog>
 
 <script src="assets/js/latest-download.js?v=20261215-v1923g" defer></script>
-<script src="assets/js/main.js?v=20261216-edge" defer></script>
+<script src="assets/js/main.js?v=20261216-edge2" defer></script>
 <script src="assets/js/admin.js?v=20261215-v1923g" defer></script>
 <script src="assets/js/hero-cosmos.js?v=20261206-c1" defer></script>
 <!--Start of Tawk.to Script-->

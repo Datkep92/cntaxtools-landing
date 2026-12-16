@@ -484,7 +484,9 @@
       if (!edgeView || !choices) return;
       edgeView.hidden = !on;
       choices.hidden = on;
-      if (title) title.textContent = on ? 'Nên tải bằng Google Chrome' : 'Chọn phiên bản để tải';
+      var sub = box.querySelector('[data-ver-sub]');
+      if (sub) sub.hidden = on;
+      if (title) title.textContent = on ? 'Tải bằng Google Chrome' : 'Chọn phiên bản để tải';
     }
 
     function open() {
@@ -544,7 +546,7 @@
         statuses.forEach(function (el) { el.textContent = text || ''; });
       }
       function copy(url) {
-        var done = function () { setStatus('Đã sao chép link. Mở Chrome, nhấn Ctrl + V rồi Enter.'); };
+        var done = function () { setStatus('✓ Đã sao chép xong. Giờ làm tiếp bước 2.'); };
         var fail = function () { setStatus('Không sao chép được. Hãy copy link này: ' + url); };
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(url).then(done, fail);

@@ -478,21 +478,43 @@
     var choices = box.querySelector('[data-ver-choices]');
     var title = box.querySelector('#ver-modal-t');
 
-    /* Edge trên Windows: mời sao chép link để tải bằng Chrome trước, hai lựa
-       chọn tải chỉ hiện khi khách bấm "Vẫn tải bằng Edge". */
-    function showEdge(on) {
-      if (!edgeView || !choices) return;
-      edgeView.hidden = !on;
-      choices.hidden = on;
+    var help = box.querySelector('[data-ver-help]');
+
+    /* Ba màn: 'edge' (hướng dẫn tải bằng Chrome), 'choices' (hai nút tải),
+       'help' (đã tải 2 lần mà có vẻ chưa được). */
+    function showView(name) {
+      if (!edgeView || !choices || !help) return;
+      edgeView.hidden = name !== 'edge';
+      choices.hidden = name !== 'choices';
+      help.hidden = name !== 'help';
       var back = box.querySelector('[data-ver-edge-back]');
       if (back) back.hidden = !IS_EDGE;
       var sub = box.querySelector('[data-ver-sub]');
-      if (sub) sub.hidden = on;
-      if (title) title.textContent = on ? 'Tải bằng Google Chrome' : 'Chọn phiên bản để tải';
+      if (sub) sub.hidden = name !== 'choices';
+      if (title) title.textContent = name === 'edge' ? 'Tải bằng Google Chrome'
+        : name === 'help' ? 'Tải chưa được? Làm theo đây' : 'Chọn phiên bản để tải';
+      var body = box.querySelector('.dlm__bd');
+      if (body) body.scrollTop = 0;
+      dlg.scrollTop = 0;
+    }
+
+    /* Đếm lượt bấm tải trong 30 phút gần nhất (nhớ trên máy khách, kể cả khi
+       tải lại trang). Trình duyệt chặn localStorage thì đếm trong phiên. */
+    var TRIES_KEY = 'cnt-dl-tries', memoryTries = [];
+    function recentTries() {
+      var list = memoryTries;
+      try { list = JSON.parse(window.localStorage.getItem(TRIES_KEY)) || []; } catch (error) { /* dùng bộ nhớ tạm */ }
+      var since = Date.now() - 30 * 60 * 1000;
+      return Array.isArray(list) ? list.filter(function (t) { return t > since; }) : [];
+    }
+    function addTry() {
+      memoryTries = recentTries().concat(Date.now());
+      try { window.localStorage.setItem(TRIES_KEY, JSON.stringify(memoryTries)); } catch (error) { /* bỏ qua */ }
+      return memoryTries.length;
     }
 
     function open() {
-      showEdge(IS_EDGE);
+      showView(IS_EDGE ? 'edge' : recentTries().length >= 2 ? 'help' : 'choices');
       $$('[data-ver-copy-status]', box).forEach(function (el) { el.textContent = ''; });
       lastFocus = document.activeElement;
       isOpen = true;
@@ -516,8 +538,8 @@
 
     box.addEventListener('click', function (event) {
       if (event.target.closest('[data-ver-close]')) close();
-      if (event.target.closest('[data-ver-edge-skip]')) { showEdge(false); dlg.focus(); }
-      if (event.target.closest('[data-ver-edge-back]')) { showEdge(true); dlg.focus(); }
+      if (event.target.closest('[data-ver-edge-skip]')) { showView('choices'); dlg.focus(); }
+      if (event.target.closest('[data-ver-edge-back]')) { showView('edge'); dlg.focus(); }
     });
 
     $$('#ver-modal [data-ver]').forEach(function (link) {
@@ -525,7 +547,8 @@
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
         event.preventDefault();
         report();
-        close();
+        if (addTry() >= 2) showView(IS_EDGE ? 'edge' : 'help');
+        else close();
         var target = link.getAttribute('href');
         if (target) window.location.href = target;
       });

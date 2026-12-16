@@ -1479,3 +1479,4 @@ body:has(.dock.is-on) .zalo-float:hover { transform: translateY(-76px); }
   .ver-simple { grid-template-columns: auto minmax(0, 1fr); gap: 28px; align-items: center; justify-items: start; text-align: left; padding: 8px 12px; }
   .ver-simple img { width: 140px; height: 140px; }
 }
+:where(img[width][height]) { height: auto; }

@@ -382,7 +382,7 @@ function sectionHtml([heading, paragraphs]) {
     </section>`;
 }
 function topicsHtml(active) {
-  return features.map(p => `<a href="${p.slug === active ? '' : '../'}${p.slug}/"${p.slug === active ? ' aria-current="page"' : ''}>${esc(shortLabels[p.slug])}</a>`).join('\n      ');
+  return features.map(p => `<a href="../${p.slug}/"${p.slug === active ? ' aria-current="page"' : ''}>${esc(shortLabels[p.slug])}</a>`).join('\n      ');
 }
 function demoTableHtml(page) {
   const demo = demos[page.slug];
@@ -455,7 +455,7 @@ function pageHtml(page) {
 <meta name="twitter:image" content="${ORIGIN}/assets/img/og-cover.png">
 <link rel="icon" type="image/png" sizes="64x64" href="../assets/img/app-icon.png">
 <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
-<link rel="stylesheet" href="../assets/css/features.css?v=20261208-ui4">
+<link rel="stylesheet" href="../assets/css/features.css?v=20261217-seo">
 <script type="application/ld+json">
 ${schema(page)}
 </script>

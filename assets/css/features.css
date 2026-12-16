@@ -442,3 +442,4 @@ code {
   .fx-head { box-shadow: none; }
   .zalo-float { color: #fff; }
 }
+:where(img[width][height]) { height: auto; }

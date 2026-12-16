@@ -651,3 +651,8 @@ body.nx26 main, body.nx26 .hero { overflow-x: clip; }
 /* Tương phản đủ đọc, link trong đoạn chữ có gạch chân. */
 body.nx26 .release-entry h3 small { color: var(--ink-2); }
 body.nx26 .release-entry .hint a { text-decoration: underline; }
+
+/* Chân trang nền tối: chữ thương hiệu và mô tả phải sáng. */
+body.nx26 .ftr-brand .logo b { color: #eaf4ff; }
+body.nx26 .ftr-brand .logo i { color: #5eead4; }
+body.nx26 .ftr-brand p { color: #b7c7d6; }

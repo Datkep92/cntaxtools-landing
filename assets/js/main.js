@@ -462,7 +462,7 @@
     var lastFocus = null;
     var isOpen = false;
     var GATEWAY = 'https://hoadon-support-gateway.linhnhaxac10.workers.dev/v1/landing/download';
-    var IS_EDGE = /Edg\//.test(navigator.userAgent || '');
+    var IS_EDGE = /Windows.*Edg\//.test(navigator.userAgent || '');
 
     function report() {
       if (!navigator.sendBeacon) return;
@@ -474,7 +474,22 @@
       } catch (error) { /* ignore */ }
     }
 
+    var edgeView = box.querySelector('[data-ver-edge]');
+    var choices = box.querySelector('[data-ver-choices]');
+    var title = box.querySelector('#ver-modal-t');
+
+    /* Edge trên Windows: mời sao chép link để tải bằng Chrome trước, hai lựa
+       chọn tải chỉ hiện khi khách bấm "Vẫn tải bằng Edge". */
+    function showEdge(on) {
+      if (!edgeView || !choices) return;
+      edgeView.hidden = !on;
+      choices.hidden = on;
+      if (title) title.textContent = on ? 'Nên tải bằng Google Chrome' : 'Chọn phiên bản để tải';
+    }
+
     function open() {
+      showEdge(IS_EDGE);
+      $$('[data-ver-copy-status]', box).forEach(function (el) { el.textContent = ''; });
       lastFocus = document.activeElement;
       isOpen = true;
       box.hidden = false;
@@ -497,6 +512,7 @@
 
     box.addEventListener('click', function (event) {
       if (event.target.closest('[data-ver-close]')) close();
+      if (event.target.closest('[data-ver-edge-skip]')) { showEdge(false); dlg.focus(); }
     });
 
     $$('#ver-modal [data-ver]').forEach(function (link) {
@@ -522,19 +538,14 @@
       if (event.key === 'Escape' && isOpen) close();
     });
 
-    (function edgeHint() {
-      var hint = box.querySelector('[data-edge-hint]');
-      if (IS_EDGE && hint) hint.hidden = false;
-    })();
-
     (function copyButtons() {
-      var status = box.querySelector('[data-ver-copy-status]');
+      var statuses = $$('[data-ver-copy-status]', box);
       function setStatus(text) {
-        if (status) status.textContent = text || '';
+        statuses.forEach(function (el) { el.textContent = text || ''; });
       }
       function copy(url) {
-        var done = function () { setStatus('Đã sao chép link.'); };
-        var fail = function () { setStatus('Không sao chép được. Vui lòng copy thủ công.'); };
+        var done = function () { setStatus('Đã sao chép link. Mở Chrome, nhấn Ctrl + V rồi Enter.'); };
+        var fail = function () { setStatus('Không sao chép được. Hãy copy link này: ' + url); };
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(url).then(done, fail);
           return;
@@ -560,7 +571,6 @@
           var url = (link && link.getAttribute('href')) ||
             (kind === 'setup' ? setupUrl() : portableUrl());
           copy(url);
-          window.setTimeout(function () { setStatus(''); }, 3000);
         });
       });
     })();

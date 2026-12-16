@@ -61,8 +61,8 @@
      Tham số ?v= giúp tải lại ngay sau khi deploy — GitHub Pages cache tài nguyên
      tĩnh 10 phút, không có tham số này người dùng dễ thấy bản CSS cũ. -->
 <link rel="preload" as="image" href="assets/img/logo.png" type="image/png">
-<link rel="preload" as="style" href="assets/css/style.css?v=20261206-ui8">
-<link rel="stylesheet" href="assets/css/style.css?v=20261206-ui8">
+<link rel="preload" as="style" href="assets/css/style.css?v=20261216-edge">
+<link rel="stylesheet" href="assets/css/style.css?v=20261216-edge">
 <link rel="stylesheet" href="assets/css/home26.css?v=20261206-c1">
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -827,13 +827,27 @@
       <div>
         <span class="dlm__badge">Tải CNTaxTools</span>
         <h2 id="ver-modal-t">Chọn phiên bản để tải</h2>
-        <p>Đang cung cấp <strong data-dl-ver>v1.9.23</strong>. Hai file dưới đây là cùng một phiên bản, chỉ khác cách cài.</p>
+        <p>Đang cung cấp <strong data-dl-ver>v1.9.23</strong>. Bản setup và bản không cài là cùng một phiên bản.</p>
       </div>
       <button class="dlm__x" type="button" data-ver-close aria-label="Đóng">
         <svg aria-hidden="true"><use href="#i-x"/></svg>
       </button>
     </div>
     <div class="dlm__bd">
+      <div class="ver-group" data-ver-edge hidden>
+        <button type="button" class="btn btn--primary btn--lg" data-ver-copy="setup">Sao chép link để tải bằng Chrome</button>
+        <div class="dlm-note">
+          <ol>
+            <li>Mở <strong>Google Chrome</strong>.</li>
+            <li>Bấm vào thanh địa chỉ, nhấn <strong>Ctrl + V</strong>.</li>
+            <li>Nhấn <strong>Enter</strong>, bản setup sẽ tự tải về.</li>
+          </ol>
+        </div>
+        <span class="ver-copy-status" data-ver-copy-status role="status" aria-live="polite"></span>
+        <button type="button" class="btn btn--primary btn--lg" data-ver-copy="portable">Sao chép link bản không cần cài</button>
+        <button type="button" class="btn btn--primary btn--lg" data-ver-edge-skip>Vẫn tải bằng Edge</button>
+      </div>
+      <div class="ver-group" data-ver-choices>
       <a class="ver-choice ver-choice--featured" id="ver-setup" href="https://github.com/Datkep92/HoaDonNhe/releases/download/v1.9.23/CN-Tax-Tools-Setup-v1.9.23.exe" data-ver="setup">
         <span class="ver-choice__name">Bản setup <span class="ver-choice__mark">ổn định, ít lỗi</span></span>
         <span class="ver-choice__file">CN-Tax-Tools-Setup-v1.9.23.exe</span>
@@ -847,7 +861,6 @@
       <div class="dlm-note dlm-note--warn">
         <span class="dlm-note__ic chrome-dot" aria-hidden="true"></span>
         <span>Gợi ý: để tránh lỗi khi tải về, nên dùng <strong>Google Chrome</strong> thay vì Edge.</span>
-        <span class="ver-edge-hint" data-edge-hint hidden>Bạn đang mở bằng Edge — hãy sao chép link rồi tải trong Chrome.</span>
         <div class="ver-copy-row">
           <button type="button" class="ver-copy-btn" data-ver-copy="setup">Sao chép link setup</button>
           <button type="button" class="ver-copy-btn" data-ver-copy="portable">Sao chép link bản không cài</button>
@@ -858,7 +871,8 @@
           Xem hướng dẫn tải qua Chrome
         </a>
       </div>
-      <p class="dlm-note">Cảnh báo Edge/Windows khi tải vẫn có thể xuất hiện do file chưa có chữ ký xác minh. Chỉ tiếp tục khi đúng bộ cài từ trang chính thức hoặc GitHub <strong>Datkep92/HoaDonNhe</strong>.</p>
+      </div>
+      <p class="dlm-note">Cảnh báo Edge/Windows khi tải vẫn có thể xuất hiện do file chưa có chữ ký xác minh. Chỉ tiếp tục khi đúng bộ cài từ trang chính thức hoặc GitHub <strong>Datkep92/HoaDonNhe</strong>. Nếu Windows báo “Windows protected your PC”, bấm <strong>More info → Run anyway</strong>.</p>
     </div>
   </div>
 </div>
@@ -935,7 +949,7 @@
 </dialog>
 
 <script src="assets/js/latest-download.js?v=20261215-v1923g" defer></script>
-<script src="assets/js/main.js?v=20261215-v1923g" defer></script>
+<script src="assets/js/main.js?v=20261216-edge" defer></script>
 <script src="assets/js/admin.js?v=20261215-v1923g" defer></script>
 <script src="assets/js/hero-cosmos.js?v=20261206-c1" defer></script>
 <!--Start of Tawk.to Script-->

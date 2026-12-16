@@ -1431,3 +1431,5 @@ body:has(.dock.is-on) .zalo-float:hover { transform: translateY(-76px); }
   .hero h1, .hero .lead, .final h2, .final p { color: #000; }
   .install-panel, .admin-card, .release-entry { break-inside: avoid; }
 }
+.ver-group { display: grid; gap: 12px; }
+.ver-group[hidden] { display: none; }

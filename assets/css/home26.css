@@ -647,3 +647,7 @@ body.nx26 main, body.nx26 .hero { overflow-x: clip; }
   body.nx26 .h3d { height: clamp(260px, 46vw, 400px); }
   body.nx26 * { transition-duration: 1ms !important; }
 }
+
+/* Tương phản đủ đọc, link trong đoạn chữ có gạch chân. */
+body.nx26 .release-entry h3 small { color: var(--ink-2); }
+body.nx26 .release-entry .hint a { text-decoration: underline; }

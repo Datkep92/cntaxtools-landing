@@ -19,6 +19,11 @@
   if (!hosts.length) return;
 
   var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Điện thoại / máy không có chuột chỉ vẽ một khung tĩnh: vẽ liên tục làm
+  // trang đơ và tốn pin mà không có con trỏ để đi theo.
+  var STILL = REDUCED || !window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var woke = false;
+
   Array.prototype.forEach.call(hosts, boot);
 
   function boot(host) {
@@ -284,7 +289,7 @@
       render(t, false);
       raf = requestAnimationFrame(frame);
     }
-    function start() { if (!raf && running && visible && !document.hidden) raf = requestAnimationFrame(frame); }
+    function start() { if (!raf && woke && running && visible && !document.hidden) raf = requestAnimationFrame(frame); }
     function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; }
 
     function resize() {
@@ -294,12 +299,14 @@
       canvas.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       build();
-      if (REDUCED) render(8, true);
+      if (!woke) render(8, true);
     }
 
-    if (REDUCED) {
+    if (STILL) {
       resize();
+      if ('ResizeObserver' in window) new ResizeObserver(function () { resize(); }).observe(host);
     } else {
+      host.addEventListener('pointermove', function () { woke = true; start(); }, { passive: true });
       if ('IntersectionObserver' in window) {
         new IntersectionObserver(function (en) {
           visible = en[0].isIntersecting;

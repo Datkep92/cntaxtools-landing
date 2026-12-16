@@ -61,8 +61,8 @@
      Tham số ?v= giúp tải lại ngay sau khi deploy — GitHub Pages cache tài nguyên
      tĩnh 10 phút, không có tham số này người dùng dễ thấy bản CSS cũ. -->
 <link rel="preload" as="image" href="assets/img/logo.png" type="image/png">
-<link rel="preload" as="style" href="assets/css/style.css?v=20261216-edge5">
-<link rel="stylesheet" href="assets/css/style.css?v=20261216-edge5">
+<link rel="preload" as="style" href="assets/css/style.css?v=20261216-wide1">
+<link rel="stylesheet" href="assets/css/style.css?v=20261216-wide1">
 <link rel="stylesheet" href="assets/css/home26.css?v=20261206-c1">
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -835,7 +835,8 @@
     </div>
     <div class="dlm__bd">
       <div class="ver-group" data-ver-edge hidden>
-        <p class="ver-why"><strong>Bạn nên dùng Google Chrome để tải.</strong> Trình duyệt Edge đang mở hay chặn file mới. Bạn làm lần lượt 4 bước dưới đây:</p>
+        <div class="ver-hero"><img src="assets/img/chrome.svg" width="72" height="72" alt="Biểu tượng Google Chrome">
+        <p class="ver-why"><strong>Bạn nên dùng Google Chrome để tải.</strong> Trình duyệt Edge đang mở hay chặn file mới. Bạn làm lần lượt 4 bước dưới đây:</p></div>
         <ol class="ver-steps">
           <li>
             <b>Bấm nút màu xanh này</b>
@@ -843,7 +844,7 @@
             <span class="ver-copy-status" data-ver-copy-status role="status" aria-live="polite"></span>
           </li>
           <li>
-            <b>Mở Google Chrome</b>
+            <b><img class="ver-chrome-ic" src="assets/img/chrome.svg" width="22" height="22" alt=""> Mở Google Chrome</b>
             <span>Bấm phím <kbd>⊞ Windows</kbd> trên bàn phím, gõ chữ <kbd>chrome</kbd> rồi nhấn <kbd>Enter</kbd>.</span>
             <span>Máy chưa có Chrome? <a href="https://www.google.com/chrome/" target="_blank" rel="noopener">Cài Chrome tại đây</a>.</span>
           </li>
@@ -857,11 +858,14 @@
             <span>Nếu hiện bảng xanh “Windows protected your PC”: bấm <strong>More info</strong>, rồi bấm <strong>Run anyway</strong>.</span>
           </li>
         </ol>
+        <div class="ver-actions">
         <button type="button" class="btn btn--primary btn--lg" data-ver-copy="portable">Sao chép link bản không cần cài</button>
         <button type="button" class="btn btn--primary btn--lg" data-ver-edge-skip>Vẫn tải bằng Edge</button>
+        </div>
       </div>
       <div class="ver-group" data-ver-choices>
-        <p class="ver-why">Bấm <strong>một trong hai nút</strong> dưới đây. Nếu chưa biết chọn gì, hãy chọn nút đầu tiên. Nên tải bằng <strong>Google Chrome</strong>.</p>
+        <p class="ver-why">Bấm <strong>một trong hai nút</strong> dưới đây. Nếu chưa biết chọn gì, hãy chọn nút đầu tiên. Nên tải bằng <img class="ver-chrome-ic" src="assets/img/chrome.svg" width="22" height="22" alt=""> <strong>Google Chrome</strong>.</p>
+        <div class="ver-cards">
         <a class="ver-choice ver-choice--solid" id="ver-setup" href="https://github.com/Datkep92/HoaDonNhe/releases/download/v1.9.23/CN-Tax-Tools-Setup-v1.9.23.exe" data-ver="setup">
           <span class="ver-choice__name">1. Tải bản cài đặt (nên dùng)</span>
           <span class="ver-choice__desc">Cài vào máy, có biểu tượng ngoài màn hình để mở lần sau.</span>
@@ -872,7 +876,8 @@
           <span class="ver-choice__desc">Tải về là mở dùng ngay, có thể chép vào USB.</span>
           <span class="ver-choice__file">CN-Tax-Tools-v1.9.23.exe</span>
         </a>
-        <button type="button" class="btn btn--ghost btn--lg" data-ver-edge-back hidden>← Xem lại cách tải bằng Chrome</button>
+        </div>
+        <button type="button" class="btn btn--ghost btn--lg" data-ver-edge-back hidden>← <img class="ver-chrome-ic" src="assets/img/chrome.svg" width="22" height="22" alt=""> Xem lại cách tải bằng Chrome</button>
       </div>
       <div class="ver-group" data-ver-edgehelp hidden></div>
       <div class="ver-group" data-ver-help hidden>

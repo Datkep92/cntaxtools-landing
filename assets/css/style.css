@@ -1448,3 +1448,21 @@ body:has(.dock.is-on) .zalo-float:hover { transform: translateY(-76px); }
 .ver-support { display: grid; gap: 10px; padding-top: 12px; border-top: 1px solid var(--line); }
 .ver-shot { display: block; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
 .ver-shot img { display: block; width: 100%; height: auto; }
+.ver-hero { display: flex; gap: 16px; align-items: center; }
+.ver-hero img { flex: none; width: 64px; height: 64px; }
+.ver-chrome-ic { display: inline-block; vertical-align: -5px; }
+.ver-actions, .ver-cards { display: grid; gap: 12px; }
+/* Máy tính: popup rộng, các bước xếp ngang; điện thoại giữ dạng dọc. */
+@media (min-width: 900px) {
+  .ver-modal__box { width: min(100%, 980px); }
+  .ver-hero { padding: 16px 20px; border: 1px solid var(--line); border-radius: 14px; }
+  .ver-hero img { width: 76px; height: 76px; }
+  .ver-hero .ver-why { font-size: 1.05rem; }
+  .ver-actions, .ver-cards { grid-template-columns: 1fr 1fr; }
+  .ver-steps { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 12px; }
+  .ver-steps li { grid-template-columns: minmax(0, 1fr); padding: 14px; border: 1px solid var(--line); border-radius: 14px; }
+  .ver-steps li::before { grid-row: auto; }
+  .ver-steps li > * { grid-column: 1; }
+  [data-ver-edgehelp] .ver-steps { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
+  .ver-support { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+}

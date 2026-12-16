@@ -1440,3 +1440,8 @@ body:has(.dock.is-on) .zalo-float:hover { transform: translateY(-76px); }
 .ver-steps li > * { grid-column: 2; }
 .ver-steps a { color: var(--brand); text-decoration: underline; }
 .ver-steps kbd { display: inline-block; padding: 0 7px; border: 1px solid var(--line); border-bottom-width: 3px; border-radius: 6px; font: inherit; font-weight: 700; white-space: nowrap; }
+.ver-choice--solid, .ver-choice--solid:hover, .ver-choice--solid:focus-visible { background: var(--brand); border-color: var(--brand); color: var(--on-brand); text-align: center; }
+.ver-choice--solid:hover { background: var(--brand-600); }
+.ver-choice--solid .ver-choice__name { justify-content: center; }
+.ver-choice--solid .ver-choice__desc, .ver-choice--solid .ver-choice__file { color: var(--on-brand); }
+[data-ver-edge-back][hidden] { display: none; }

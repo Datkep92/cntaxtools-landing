@@ -484,6 +484,8 @@
       if (!edgeView || !choices) return;
       edgeView.hidden = !on;
       choices.hidden = on;
+      var back = box.querySelector('[data-ver-edge-back]');
+      if (back) back.hidden = !IS_EDGE;
       var sub = box.querySelector('[data-ver-sub]');
       if (sub) sub.hidden = on;
       if (title) title.textContent = on ? 'Tải bằng Google Chrome' : 'Chọn phiên bản để tải';
@@ -515,6 +517,7 @@
     box.addEventListener('click', function (event) {
       if (event.target.closest('[data-ver-close]')) close();
       if (event.target.closest('[data-ver-edge-skip]')) { showEdge(false); dlg.focus(); }
+      if (event.target.closest('[data-ver-edge-back]')) { showEdge(true); dlg.focus(); }
     });
 
     $$('#ver-modal [data-ver]').forEach(function (link) {

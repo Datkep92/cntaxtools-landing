@@ -1466,3 +1466,5 @@ body:has(.dock.is-on) .zalo-float:hover { transform: translateY(-76px); }
   [data-ver-edgehelp] .ver-steps { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
   .ver-support { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
 }
+[data-ver-mobile] figure { margin: 0; display: grid; gap: 6px; }
+[data-ver-mobile] figcaption { font-weight: 700; }

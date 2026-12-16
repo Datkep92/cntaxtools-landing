@@ -509,6 +509,35 @@
       '<button type="button" class="btn btn--ghost btn--lg" data-ver-edge-skip>Tải lại file</button>'
     ].join('');
 
+    /* Khách mở trang bằng điện thoại: giới thiệu bằng ảnh, nói rõ chỉ cài được
+       trên máy tính. Ảnh chụp dùng dữ liệu mẫu. */
+    var IS_MOBILE = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '') ||
+      (/Macintosh/.test(navigator.userAgent || '') && navigator.maxTouchPoints > 1);
+    var MOBILE_VIEW = [
+      '<p class="ver-why"><strong>CNTaxTools là ứng dụng cho máy tính Windows.</strong> Điện thoại không cài và không chạy được. Mời bạn xem trước, rồi mở trang này trên máy tính để tải.</p>',
+      '<figure><figcaption>Danh sách nhiều mã số thuế</figcaption><a class="ver-shot" href="assets/img/demo/tong-quan.png" target="_blank" rel="noopener"><img src="assets/img/demo/tong-quan.png" width="1440" height="900" loading="lazy" alt="Danh sách MST và màn hình tổng quan (dữ liệu mẫu)"></a></figure>',
+      '<figure><figcaption>Tra cứu và tải hóa đơn điện tử</figcaption><a class="ver-shot" href="assets/img/demo/tra-cuu-va-tai.png" target="_blank" rel="noopener"><img src="assets/img/demo/tra-cuu-va-tai.png" width="1440" height="900" loading="lazy" alt="Màn hình tra cứu và tải hóa đơn điện tử (dữ liệu mẫu)"></a></figure>',
+      '<figure><figcaption>Dữ liệu hóa đơn gốc</figcaption><a class="ver-shot" href="assets/img/demo/du-lieu.png" target="_blank" rel="noopener"><img src="assets/img/demo/du-lieu.png" width="1440" height="900" loading="lazy" alt="Tab Dữ liệu hóa đơn gốc (dữ liệu mẫu)"></a></figure>',
+      '<figure><figcaption>Quản lý tờ khai thuế</figcaption><a class="ver-shot" href="assets/img/demo/to-khai-thue.png" target="_blank" rel="noopener"><img src="assets/img/demo/to-khai-thue.png" width="1440" height="900" loading="lazy" alt="Màn hình quản lý tờ khai thuế (dữ liệu mẫu)"></a></figure>',
+      '<p class="ver-why">Chạm vào ảnh để xem lớn. Ảnh dùng dữ liệu mẫu.</p>',
+      '<button type="button" class="btn btn--primary btn--lg" data-ver-send>Gửi link sang máy tính</button>',
+      '<span class="ver-copy-status" data-ver-send-status role="status" aria-live="polite"></span>',
+      '<a class="btn btn--ghost btn--lg" data-ver-mobile-dl>Tải file cài đặt (.exe)</a>',
+      '<p class="ver-why">File .exe <strong>chỉ cài được trên máy tính Windows</strong>. Tải về điện thoại thì chỉ để chuyển sang máy tính.</p>'
+    ].join('');
+
+    function sendToComputer() {
+      var url = 'https://cntaxtools.com/';
+      var status = box.querySelector('[data-ver-send-status]');
+      function say(text) { if (status) status.textContent = text; }
+      function manual() { say('Trên máy tính, hãy mở: cntaxtools.com'); }
+      if (navigator.share) {
+        navigator.share({ title: 'CNTaxTools (mở trên máy tính)', url: url }).catch(function () {});
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () { say('Đã sao chép link. Gửi cho chính bạn qua Zalo rồi mở trên máy tính.'); }, manual);
+      } else manual();
+    }
+
     /* Bốn màn: 'edge' (hướng dẫn tải bằng Chrome), 'choices' (hai nút tải),
        'edgehelp' (đang tải bằng Edge), 'help' (đã tải 2 lần). */
     function showView(name) {
@@ -516,6 +545,17 @@
       if (!edgeView || !choices || !help || !edgeHelp) return;
       if (name === 'edgehelp' && !edgeHelp.firstChild) edgeHelp.innerHTML = EDGE_HELP;
       edgeHelp.hidden = name !== 'edgehelp';
+      var mobile = box.querySelector('[data-ver-mobile]');
+      if (mobile) {
+        if (name === 'mobile') {
+          if (!mobile.firstChild) mobile.innerHTML = MOBILE_VIEW;
+          var setup = box.querySelector('#ver-setup');
+          mobile.querySelector('[data-ver-mobile-dl]').href = setup.getAttribute('href');
+        }
+        mobile.hidden = name !== 'mobile';
+      }
+      var note = box.querySelector('.dlm__bd > p.dlm-note');
+      if (note) note.hidden = name === 'mobile';
       edgeView.hidden = name !== 'edge';
       choices.hidden = name !== 'choices';
       help.hidden = name !== 'help';
@@ -523,7 +563,7 @@
       if (back) back.hidden = !IS_EDGE;
       var sub = box.querySelector('[data-ver-sub]');
       if (sub) sub.hidden = name !== 'choices';
-      if (title) title.textContent = name === 'edge' ? 'Tải bằng Google Chrome'
+      if (title) title.textContent = name === 'mobile' ? 'Ứng dụng dành cho máy tính' : name === 'edge' ? 'Tải bằng Google Chrome'
         : name === 'edgehelp' ? 'Đang tải bằng Edge? Làm theo hình'
         : name === 'help' ? 'Tải chưa được? Làm theo đây' : 'Chọn phiên bản để tải';
       var body = box.querySelector('.dlm__bd');
@@ -547,7 +587,7 @@
     }
 
     function open() {
-      showView(IS_EDGE ? 'edge' : recentTries().length >= 2 ? 'help' : 'choices');
+      showView(IS_MOBILE ? 'mobile' : IS_EDGE ? 'edge' : recentTries().length >= 2 ? 'help' : 'choices');
       $$('[data-ver-copy-status]', box).forEach(function (el) { el.textContent = ''; });
       lastFocus = document.activeElement;
       isOpen = true;
@@ -571,6 +611,8 @@
 
     box.addEventListener('click', function (event) {
       if (event.target.closest('[data-ver-close]')) close();
+      if (event.target.closest('[data-ver-send]')) sendToComputer();
+      if (event.target.closest('[data-ver-mobile-dl]')) report();
       if (event.target.closest('[data-ver-edge-skip]')) { showView('choices'); dlg.focus(); }
       if (event.target.closest('[data-ver-edge-back]')) { showView('edge'); dlg.focus(); }
     });

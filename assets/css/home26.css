@@ -591,6 +591,8 @@ body.nx26 .hdr {
   border-bottom: 1px solid var(--nx-line);
 }
 body.nx26 .hdr.is-stuck { box-shadow: 0 8px 24px -20px rgba(9,40,45,.5); }
+/* Dưới 1280px menu là tấm trượt position:fixed: backdrop-filter trên .hdr làm nó bám theo header và phủ trang. */
+@media (max-width: 1279px) { body.nx26 .hdr { backdrop-filter: none; background: #fbfbf9; } }
 body.nx26 .hdr-feature-row { border-top: 1px solid rgba(0,0,0,.05); }
 body.nx26 .logo b { letter-spacing: -.02em; }
 body.nx26 .logo b i { font-style: normal; color: var(--brand); }

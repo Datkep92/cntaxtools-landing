@@ -7,11 +7,11 @@
 
   var API = 'https://api.github.com/repos/Datkep92/HoaDonNhe/releases/latest';
   var FALLBACK = {
-    version: 'v1.9.23',
-    portableUrl: 'https://github.com/Datkep92/HoaDonNhe/releases/download/v1.9.23/CN-Tax-Tools-v1.9.23.exe',
-    setupUrl: 'https://github.com/Datkep92/HoaDonNhe/releases/download/v1.9.23/CN-Tax-Tools-Setup-v1.9.23.exe',
-    portableName: 'CN-Tax-Tools-v1.9.23.exe',
-    setupName: 'CN-Tax-Tools-Setup-v1.9.23.exe'
+    version: 'v1.9.24',
+    portableUrl: 'https://github.com/Datkep92/HoaDonNhe/releases/download/v1.9.24/CN-Tax-Tools-v1.9.24.exe',
+    setupUrl: 'https://github.com/Datkep92/HoaDonNhe/releases/download/v1.9.24/CN-Tax-Tools-Setup-v1.9.24.exe',
+    portableName: 'CN-Tax-Tools-v1.9.24.exe',
+    setupName: 'CN-Tax-Tools-Setup-v1.9.24.exe'
   };
 
   var state = {

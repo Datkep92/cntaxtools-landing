@@ -6,7 +6,7 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const ORIGIN = 'https://cntaxtools.com';
 const LASTMOD = '2026-12-02';
-const VERSION = '1.9.24';
+const VERSION = '1.9.27';
 const dl = `https://github.com/Datkep92/HoaDonNhe/releases/download/v${VERSION}/CN-Tax-Tools-v${VERSION}.exe`;
 const setup = `https://github.com/Datkep92/HoaDonNhe/releases/download/v${VERSION}/CN-Tax-Tools-Setup-v${VERSION}.exe`;
 
@@ -208,7 +208,7 @@ const features = [
     desc: 'Xem và cài tiện ích Chrome CNTaxTools Tờ khai Hàng loạt, ghím biểu tượng và dùng cùng luồng Tờ khai thuế trong ứng dụng Windows.',
     keywords: 'tiện ích Chrome kế toán, tờ khai hàng loạt, hỗ trợ kê khai, CNTaxTools extension',
     image: 'ung-dung-tich-hop.png', alt: 'Giao diện Ứng dụng tích hợp CNTaxTools với liên kết cài tiện ích Chrome',
-    intro: 'Tab Ứng dụng tích hợp hướng dẫn cài tiện ích Chrome đi kèm hệ sinh thái CNTaxTools. Tiện ích là phần mở rộng của trình duyệt, còn luồng Tờ khai thuế trên EXE vẫn dùng để tra cứu và tải từng hồ sơ.',
+    intro: 'Trong CNTaxTools 1.9.27, tab Ứng dụng tích hợp đang tạm ẩn. Hướng dẫn tiện ích dưới đây là nội dung tham khảo của giao diện trước đó. Để tra cứu và tải hồ sơ trong ứng dụng hiện tại, mở tab Tờ khai thuế.',
     bullets: [
       'Xem giới thiệu tiện ích “CNTaxTools Tờ khai Hàng loạt” ngay trong ứng dụng.',
       'Mở liên kết cài đặt trên cửa hàng tiện ích Chrome/Edge.',
@@ -216,7 +216,7 @@ const features = [
       'Giữ nguyên luồng Tờ khai thuế trong EXE khi cần tải hồ sơ về máy.'
     ],
     steps: [
-      'Mở tab Ứng dụng tích hợp trong CNTaxTools.',
+      'Tham khảo bản trước: mở tab Ứng dụng tích hợp trong CNTaxTools.',
       'Bấm liên kết cài đặt và hoàn tất bước cài trên trình duyệt.',
       'Ghim biểu tượng rồi quay lại tab Tờ khai thuế khi cần đối chiếu hồ sơ.'
     ],
@@ -536,7 +536,7 @@ ${schema(page)}
     </nav>
   </div>
 </footer>
-<script src="../assets/js/latest-download.js?v=20261217-v1924g" defer></script>
+<script src="../assets/js/latest-download.js?v=20261225-v1927" defer></script>
 </body>
 </html>
 `;

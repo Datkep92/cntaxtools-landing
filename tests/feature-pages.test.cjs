@@ -70,9 +70,9 @@ for (const { slug, title, image } of featurePages) {
     assert.match(html, /href="\.\.\/"/, 'Có liên kết về trang chủ');
     assert.ok((html.match(/href="\.\.\/[a-z-]+\/"/g) || []).length >= 8, 'Có điều hướng tới các trang con khác');
     assert.match(html, /data-dl/, 'Có nút tải chính thức');
-    assert.match(html, /<script src="\.\.\/assets\/js\/latest-download\.js\?v=20261217-v1924g" defer><\/script>/, 'Nạp script cập nhật bản tải mới nhất');
+    assert.match(html, /<script src="\.\.\/assets\/js\/latest-download\.js\?v=20261225-v1927" defer><\/script>/, 'Nạp script cập nhật bản tải mới nhất');
     assert.match(html, /data-dl-kind="setup"/, 'Liên kết bản cài đặt được script cập nhật');
-    assert.match(html, /<span data-dl-ver>v1\.9\.24<\/span>/, 'Có nhãn phiên bản dự phòng');
+    assert.match(html, /<span data-dl-ver>v1\.9\.27<\/span>/, 'Có nhãn phiên bản dự phòng');
     const zalo = /<a class="zalo-float"[\s\S]*?<\/a>/.exec(html);
     assert.ok(zalo && zalo[0].includes('https://zalo.me/0932155035'), 'Có nút Zalo hỗ trợ nổi');
     assert.ok(!zalo[0].includes('<b>'), 'Không hiển thị số điện thoại trên nút nổi');
@@ -126,7 +126,9 @@ test('trang chủ chỉ giới thiệu ngắn, tải và lịch sử; chi tiết
   for (const id of ['feature-link-grid', 'cong-cu-hoa-don', 'install-help', 'demo', 'faq', 'guide-160', 'roadmap', 'chia-se']) {
     assert.ok(!html.includes(`id="${id}"`), `Trang chủ không còn phần ${id}`);
   }
-  assert.ok(html.length < 80000, 'Trang chủ gọn');
+  // Release history grows with each version; keep the main introduction compact.
+  const introduction = html.replace(/<article class="release-entry">[\s\S]*?<\/article>/g, '');
+  assert.ok(introduction.length < 80000, 'Trang chủ gọn ngoài lịch sử phiên bản');
   for (const slug of ['tong-quan', 'tra-cuu-va-tai', 'huong-dan', 'dieu-khoan']) {
     assert.match(html, new RegExp(`href="${slug}/"`), `Vẫn có liên kết tới /${slug}/`);
   }
@@ -145,7 +147,7 @@ test('trang chủ chỉ giới thiệu ngắn, tải và lịch sử; chi tiết
 test('phiên bản tải trên toàn bộ trang con khớp bản đã phát hành', () => {
   const builder = fs.readFileSync(path.join(root, 'tools/build-feature-pages.cjs'), 'utf8');
   const version = /const VERSION = '([^']+)'/.exec(builder)[1];
-  assert.equal(version, '1.9.24');
+  assert.equal(version, '1.9.27');
   for (const slug of allPages) {
     const html = readPage(slug);
     assert.ok(!html.includes('1.9.14'), `${slug} còn nhắc bản cũ`);

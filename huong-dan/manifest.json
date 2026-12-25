@@ -1,7 +1,7 @@
 {
-  "version": "1.9.24",
-  "revision": 15,
-  "reviewedAt": "2026-12-17",
+  "version": "1.9.27",
+  "revision": 19,
+  "reviewedAt": "2026-12-25",
   "topics": [
     "cai-dat",
     "them-mst",
@@ -14,6 +14,8 @@
     "thue",
     "cong-cu-mo-rong",
     "ung-dung-tich-hop",
+    "chuan-hoa-ma-hang",
+    "ton-kho",
     "cap-nhat",
     "so-tay"
   ]

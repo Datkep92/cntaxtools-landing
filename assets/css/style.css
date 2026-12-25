@@ -424,7 +424,7 @@ code, .inst-code, .dlm-code {
   .nav a::after { display: none; }
   .nav a.is-active { background: var(--brand-soft); color: var(--brand-ink); }
   .nav .btn { margin-top: var(--s-2); min-height: 50px; font-size: var(--fs-3); }
-  .nav-admin { display: block; }
+  .nav .nav-admin { display: block; }
   .nav-admin__links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2); }
   .nav-admin__links a:first-child { grid-column: 1 / -1; }
 }
